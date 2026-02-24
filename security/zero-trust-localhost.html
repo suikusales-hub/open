@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Trust Localhost — Defining Boundaries for Autonomous Agents</title>
+    <meta name="description" content="Why running locally isn't enough. Implementing strict permission boundaries, sandboxing, and zero-trust architecture for OpenClaw agents.">
+    <link rel="canonical" href="https://openclaw.bz/security/zero-trust-localhost">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">Zero Trust Localhost</h1>
+            <p class="hero-sub" style="color: var(--text-muted);">Running locally is a feature, not a security guarantee. Isolate your agents.</p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box security" style="margin: 1.5rem 0;">
+                <p>The "Local-First" philosophy gives you data sovereignty, but it also gives your agent shell access. A compromised agent on localhost is a compromised machine. We must apply Zero Trust principles even to our own tools.</p>
+            </div>
+
+            <h2>The Localhost Fallacy</h2>
+            <p>Many developers assume that because an agent runs on <code>127.0.0.1</code>, it is safe. This is false. If an agent has write access to your filesystem and network access to the web, it bridges the gap between the internet and your kernel.</p>
+
+            <h2>Defensive Architecture</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card security-module">
+                    <h3>Containerization</h3>
+                    <p>Run OpenClaw instances inside Docker containers with restricted volume mounts. Never mount your entire home directory.</p>
+                </div>
+                <div class="card security-module">
+                    <h3>Network Whitelisting</h3>
+                    <p>Restrict the agent's outbound traffic. It should only talk to known API endpoints (LLM providers) and specific target sites.</p>
+                </div>
+                <div class="card security-module">
+                    <h3>Read-Only by Default</h3>
+                    <p>Agents should start with read-only permissions. Write access should be granted explicitly per session or per directory.</p>
+                </div>
+            </div>
+
+            <h2>Sandboxing Configuration</h2>
+            <p>Recommended Docker configuration for high-risk research tasks:</p>
+            
+            <pre style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); padding: 1rem; border-radius: 4px; overflow:auto;"><code style="color: var(--success-color);">
+# docker-compose.yml example
+services:
+  openclaw-agent:
+    image: openclaw/core:latest
+    network_mode: "bridge"
+    volumes:
+      - ./workspace:/app/workspace:rw  # Only mount a specific workspace
+      - ./logs:/app/logs:rw
+    environment:
+      - ALLOWED_DOMAINS=github.com,stackoverflow.com
+      - PREVENT_SUDO=true
+      - READ_ONLY_SYSTEM=true
+            </code></pre>
+
+            <p>By enforcing these constraints, you ensure that even if an agent is tricked by a prompt injection attack, the blast radius is contained to the ephemeral container.</p>
+        </article>
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded dynamically -->
+    </footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

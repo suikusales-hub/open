@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Connection Refused — Channel 3 Ultimate 2026 Fix Guide</title>
+    <meta name="description" content="Diagnose and fix OpenClaw Channel 3 connection refused errors. Fast triage, deep fixes, OS-specific steps, and runtime best practices for reliable messaging.">
+    <link rel="canonical" href="https://openclaw.bz/troubleshoot/connection-refused-channel3">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 2rem;">
+            <h1 class="jump-text">OpenClaw — Connection Refused (Channel 3)</h1>
+            <p class="hero-sub" style="color:#cccccc;">The Ultimate 2026 Fix Guide</p>
+            <p style="max-width: 900px; margin: 0 auto; color: #cccccc;">
+                Stop wasting hours on flaky connections. This is the definitive diagnosis and repair playbook for Channel&nbsp;3 connectivity failures—covering network bindings, auth, runtime, and provider quirks.
+            </p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 2rem 0; padding: 1.5rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    If OpenClaw shows <strong>Connection Refused</strong> for <strong>Channel&nbsp;3</strong>, it usually means the service behind this channel is not accepting TCP connections at the configured host:port, or a runtime policy prevents the handshake. Fix it by verifying the gateway, binding, auth, and runtime in the order below.
+                </p>
+            </div>
+
+            <h2>What “Channel 3” Represents</h2>
+            <p>
+                Channels are transport integrations (e.g., WhatsApp, Telegram, Discord). Channel&nbsp;3 is the third configured transport in your gateway profile. Connection refused implies the transport client cannot establish a socket session with the upstream service or local broker.
+            </p>
+
+            <h2>Quick Triage — 3 Minutes</h2>
+            <p>Run these and keep the output:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw status
+openclaw health
+openclaw status --all
+openclaw gateway status
+openclaw channels list
+openclaw channel inspect 3
+netstat -an | findstr 0.0.0.0:18789
+ping api.channel3.example.com
+tracert api.channel3.example.com
+            </code></pre>
+            <p>
+                If the gateway is down, start it. If the port is not listening, fix binding. If DNS fails, fix host resolution. If TLS fails, confirm clock and CA store.
+            </p>
+
+            <h2>Root Causes Map</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Gateway Down</h3>
+                    <p>Service not running or crashed; channels cannot attach.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Wrong Binding</h3>
+                    <p>Listening on localhost vs 0.0.0.0 mismatch; WSL cross-boundary issues.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Auth Failure</h3>
+                    <p>Expired token or missing API key; upstream rejects.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Runtime Mismatch</h3>
+                    <p>Using Bun for providers that require Node; missing deps.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Firewall/NAT</h3>
+                    <p>Local firewall or cloud SG blocks outbound or inbound.</p>
+                </div>
+            </div>
+
+            <h2>Step-by-Step Deep Fix</h2>
+            <div class="step-container" style="margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-color);">1) Ensure Gateway Is Healthy</h3>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw gateway start
+openclaw gateway logs --follow
+openclaw gateway status</code></pre>
+                <p>Look for Channel&nbsp;3 attach logs. If missing, the service never subscribed.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-color);">2) Fix Binding/Ports</h3>
+                <p>OpenClaw defaults to 18789. Verify it is actually listening.</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>netstat -an | findstr :18789
+ss -lntp | grep 18789
+curl -v http://127.0.0.1:18789/health</code></pre>
+                <p>If running inside WSL, connect via 127.0.0.1 within WSL, or configure proper port forwarding. Avoid binding inconsistencies between localhost and 0.0.0.0 when cross-networking.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-color);">3) Validate Auth</h3>
+                <p>Confirm your channel provider tokens are set and valid.</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw channels list
+openclaw channel inspect 3
+openclaw configure --provider channel3 --token &lt;TOKEN&gt;</code></pre>
+                <p>Renew expiring tokens. Check time drift and CA store if TLS handshakes fail.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-color);">4) Use Supported Runtime</h3>
+                <p>For WhatsApp/Telegram providers, use Node. Avoid Bun for those SDKs.</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>node -v
+npm ci
+npm run build
+openclaw gateway restart</code></pre>
+            </div>
+            <div class="step-container" style="margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-color);">5) Network Policy and Firewall</h3>
+                <p>Allow outbound to provider endpoints and inbound local health checks.</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Windows
+netsh advfirewall firewall add rule name="OpenClaw 18789" dir=in action=allow protocol=TCP localport=18789
+# Linux
+sudo ufw allow 18789/tcp
+# macOS
+sudo pfctl -f /etc/pf.conf</code></pre>
+            </div>
+
+            <h2>OS-Specific Notes</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Windows + WSL</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>Prefer POSIX paths inside WSL.</li>
+                        <li>Use 127.0.0.1 within WSL to reach gateway.</li>
+                        <li>Avoid Bun for WhatsApp/Telegram provider SDKs; use Node.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>macOS</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>Check Keychain trust for custom CA if using internal endpoints.</li>
+                        <li>Verify launchd services are not occupying 18789.</li>
+                        <li>Prefer Homebrew Node for provider SDKs.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Linux</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>Verify systemd unit logs for gateway.</li>
+                        <li>Ensure iptables/nftables rules allow outbound to provider hosts.</li>
+                        <li>Keep OpenSSL and CA bundles current.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Logging and Telemetry</h2>
+            <p>Enable verbose logs to capture the failing handshake and HTTP codes.</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw logs --level debug
+openclaw channel logs 3 --follow
+openclaw export diagnostics --out ./diag-channel3.json</code></pre>
+
+            <h2>Stability Checklist</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Gateway healthy and listening on 18789</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Channel&nbsp;3 attached with valid tokens</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Node runtime for provider SDKs where required</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Firewall rules allow outbound/inbound as needed</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">DNS/TLS verified and system clock accurate</li>
+            </ul>
+
+            <h2>FAQ</h2>
+            <p><strong>Q:</strong> It works on Wi‑Fi but fails on cellular tethering. <strong>A:</strong> Your ISP blocks specific ports or NATs aggressively. Bind to 0.0.0.0 and use HTTPS fallback where supported.</p>
+            <p><strong>Q:</strong> Why only Channel&nbsp;3? <strong>A:</strong> Mismatched config or tokens specific to that provider. Export diagnostics and compare envs between channels.</p>
+            <p><strong>Q:</strong> Do I need to rebuild? <strong>A:</strong> If provider SDK versions are mismatched, clean install and rebuild can resolve ABI issues.</p>
+
+            <div class="cta-section" style="text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Back to Troubleshooting Overview</h2>
+                <a href="https://openclaw.bz/troubleshoot/" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">View All Fix Guides</a>
+            </div>
+        </article>
+    </main>
+
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

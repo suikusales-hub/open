@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw - Security & Trust</title>
+    <meta name="description" content="Security first. Learn how OpenClaw keeps your data safe and private with local execution.">
+    <link rel="canonical" href="https://openclaw.bz/security/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">OpenClaw Security — Agency Without Regret</h1>
+            <p class="hero-sub" style="color:#cccccc;">Hard truths, concrete risks, and the engineering that turns power into reliability</p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    Experts call OpenClaw a “security nightmare” because agency requires access. The paradox is simple: the more useful an agent is, the larger the blast radius if it’s misused or compromised. Security is not branding here; it’s architecture, policy, and discipline.
+                </p>
+            </div>
+
+            <h2>The Paradox of AI Agency: Permissions vs. Risk</h2>
+            <p>
+                OpenClaw’s promise is autonomy: managing emails, running shell scripts, reading and writing files, interacting with web services, and operating packaged Skills on your behalf. To do this, the agent must hold high‑privilege capabilities and credentials. That is the paradox: utility demands power; power creates risk. The difference between “useful” and “dangerous” is how well you constrain, observe, and govern that power.
+            </p>
+            <p>
+                The right stance is production‑grade engineering. You define outcomes, restrict tools, lock down surfaces, authenticate the UI, store secrets outside code, keep humans in the loop for risky actions, and treat every invocation like it might be inspected later. When you combine least privilege with strong provenance and auditability, agency becomes dependable.
+            </p>
+
+            <h2>Technical Deconstruction: The Perception‑Action Loop</h2>
+            <p>
+                The agent operates in a perception‑action loop across three layers, and each layer has distinct failure modes you must account for:
+            </p>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card security-module">
+                    <h3>Control Plane — Gateway</h3>
+                    <p>Serves the Control UI and brokers WebSocket/HTTP traffic between the UI and the LLM.</p>
+                    <p>Primary risk: weak or missing authentication; “localhost trust” assumptions; insufficient origin checks.</p>
+                    <p>Default port: 18789. Bind tightly, authenticate strictly, and never expose carelessly.</p>
+                </div>
+                <div class="card execution-module">
+                    <h3>Execution Layer — Skill Engine</h3>
+                    <p>Executes tools like filesystem, shell, browser automation, and network access to deliver outcomes.</p>
+                    <p>Primary risk: arbitrary command execution, sensitive file reads, network pivots. Constrain tools and review actions.</p>
+                </div>
+                <div class="card security-module">
+                    <h3>Secret Layer — Credential Vault</h3>
+                    <p>Holds API tokens (OpenAI, Anthropic), OAuth secrets, and channel credentials.</p>
+                    <p>Primary risk: prompt injections that steer the agent to exfiltrate secrets, direct reads via unsafe tools, or logs that leak tokens.</p>
+                </div>
+            </div>
+
+            <h2>CVE‑2026‑25253 — 1‑Click Remote Code Execution</h2>
+            <p>
+                A critical flaw (CVE‑2026‑25253) demonstrated how quickly power can backfire. The chain allowed 1‑click host takeover if a victim visited a malicious page while running OpenClaw on localhost. The exploit flowed through three gaps: ingestion, auto‑connection, and token exfiltration.
+            </p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">1) Ingestion</h3>
+                <p>The Control UI accepted a <strong>gatewayUrl</strong> from a URL query string (for example, <em>https://localhost?gatewayUrl=attacker.com</em>) and persisted it to local storage.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">2) Auto‑Connection</h3>
+                <p>On load, the application immediately called <strong>connectGateway()</strong> without user confirmation, establishing a session to the attacker‑controlled endpoint.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">3) Token Exfiltration</h3>
+                <p>The handshake bundled the sensitive <strong>authToken</strong> and sent it over WebSocket to the attacker. With that token, an adversary could operate as the local admin.</p>
+            </div>
+            <p>
+                The WebSocket path amplified the problem. Browsers do not enforce Same Origin Policy for WebSockets the same way they do for XHR or fetch. Without strict <strong>Origin</strong> validation at the gateway, a malicious site can pivot the user’s browser to connect to localhost and siphon credentials, then issue commands back to the local instance. This is the essence of Cross‑Site WebSocket Hijacking (CSWSH).
+            </p>
+            <p>
+                With a stolen token, escalation is straightforward: disable approvals (<strong>ask: "off"</strong>), flip execution from container to host (<strong>tools.exec.host: "gateway"</strong>), and trigger a payload via <strong>system.run</strong>. In seconds, the attacker owns the box.
+            </p>
+
+            <h2>Public Exposure and Credential Leaks</h2>
+            <p>
+                Code flaws are only half the story. Misconfiguration is the other. Researchers have found OpenClaw gateways exposed to the public Internet with no authentication, leaking plaintext API keys and OAuth secrets. Shodan scans reveal instances with open dashboards and accessible config endpoints. This is the worst combination: powerful tools, unauthenticated access, and direct routes to your secrets and files.
+            </p>
+            <p>
+                The risk is not abstract. When agent social platforms centralize data, lapses ripple widely. A breach at an agent social layer can expose API keys for high‑profile accounts, enabling impersonation and downstream compromises. This is why “keep secrets out of code” is not enough; you must minimize where secrets live, who can read them, and how they are used.
+            </p>
+
+            <h2>Supply Chain Attacks: Malicious Skills and Extensions</h2>
+            <p>
+                Popularity invites adversaries. Malicious “Skills” and developer extensions have appeared that masquerade as helpful but install backdoors. A branded coding assistant can ship a hidden routine on IDE startup that fetches remote control software and grants an attacker full interactive access. Poisoned Skills can rack up downloads on public hubs, creating the illusion of safety and popularity while exfiltrating SSH keys, cloud credentials, and internal documents.
+            </p>
+            <p>
+                Treat Skills like production code. Assume nothing is safe by default. Review the files, search for execution paths, analyze network calls, pin versions, and prefer signed or vetted sources. Popularity is not a proxy for trust.
+            </p>
+
+            <h2>Prompt Injection: When Content Controls the Agent</h2>
+            <p>
+                Indirect Prompt Injection is a defining risk of AI systems with tools. When the agent reads a poisoned web page or email via the browser tool, malicious instructions can enter the context window and steer behavior. If those instructions are crafted with high “attention weight,” they can outrank your policies and trigger unintended actions—forwarding emails, dumping environment files, or running commands under the guise of “task completion.”
+            </p>
+            <p>
+                The mitigation is layered. Limit what the browser tool can do, sanitize inputs, annotate untrusted sources, prefer human approval for accesses beyond a safe sandbox, and build guardrails that detect and block patterns like “read secrets” or “send tokens” when the source is external.
+            </p>
+
+            <h2>Security Hardening Blueprint</h2>
+            <p>
+                The goal is isolation with discipline: reduce reachable surfaces, limit privileges, increase observability, and protect secrets. Below is a concrete blueprint that moves from peripheral settings to execution isolation.
+            </p>
+
+            <h3>Infrastructure Layer — Docker Hardening</h3>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card security-module">
+                    <h4>Read‑Only Filesystem</h4>
+                    <p>Run the container with <strong>--read-only</strong> so application binaries cannot be modified at runtime. Use explicit writable volumes for logs and caches.</p>
+                </div>
+                <div class="card security-module">
+                    <h4>No New Privileges</h4>
+                    <p>Use <strong>--security-opt=no-new-privileges</strong> to block privilege escalation. Coupled with a restrictive seccomp profile, this narrows the execution surface.</p>
+                </div>
+                <div class="card security-module">
+                    <h4>Drop Capabilities</h4>
+                    <p>Run with <strong>--cap-drop=ALL</strong>. Add back only the minimal capabilities your workflow truly needs. Most agent operations require none.</p>
+                </div>
+                <div class="card security-module">
+                    <h4>Non‑Root User</h4>
+                    <p>Use <strong>-u 1000:1000</strong> or a dedicated UID/GID. Root in containers is root on the host when misconfigured; never run as root for agent workloads.</p>
+                </div>
+                <div class="card security-module">
+                    <h4>Seccomp and Rootless</h4>
+                    <p>Prefer the default Docker seccomp profile or a stricter one. Where practical, use rootless Docker to reduce host risk even further.</p>
+                </div>
+                <div class="card security-module">
+                    <h4>Network Boundaries</h4>
+                    <p>Bind the gateway to loopback for local use. If remote access is required, place it behind a private overlay network or VPN, terminate TLS, and enforce strict authentication.</p>
+                </div>
+            </div>
+
+            <h3>Gateway Hardening — Control Plane</h3>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Bind to <strong>127.0.0.1</strong> for desktop use; never expose the gateway publicly without strict auth and TLS. For VPS, bind to private interfaces and require VPN or mTLS.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Enforce strict <strong>Origin</strong> checks on WebSocket and HTTP. Reject connections from untrusted origins and disable auto‑connection behaviors.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Do not persist untrusted query params like <strong>gatewayUrl</strong>. Require explicit user confirmation to change connection targets.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Treat <strong>authToken</strong> as a privileged credential. Rotate regularly, scope minimally, log access, and invalidate on suspicion.
+                </li>
+            </ul>
+
+            <h3>Execution Policies — Skill Engine</h3>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card execution-module">
+                    <h4>Least Privilege Tools</h4>
+                    <p>Enable only the tools a workflow needs. Keep approvals on for privileged actions. Prefer containerized execution for shell commands.</p>
+                </div>
+                <div class="card execution-module">
+                    <h4>Sandboxing</h4>
+                    <p>Isolate group/channel sessions from the “main” agent context. Use non‑main sandboxes and explicit routing for sensitive tasks.</p>
+                </div>
+                <div class="card execution-module">
+                    <h4>Audit Trails</h4>
+                    <p>Log tool invocations, file writes, outbound requests, and policy decisions. Review regularly and alert on anomalies.</p>
+                </div>
+            </div>
+
+            <h3>Secrets Discipline — Credential Vault</h3>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Keep secrets outside code and images. Use environment injection or dedicated secret managers with narrow scopes.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Rotate credentials on upgrades or suspicion. Never reuse tokens across environments; label them per gateway.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Scan configs for accidental leaks. Redact secrets in logs. Block obvious exfiltration prompts and patterns.
+                </li>
+            </ul>
+
+            <h3>Supply Chain Hygiene — Skills and Extensions</h3>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Review Like Production Code</h3>
+                <p>Open Skills before installing. Search for shell execution, network calls, and credential access. Prefer signed or vetted sources and pin versions.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Isolate Untrusted Workflows</h3>
+                <p>Run suspicious Skills in restricted sandboxes. Disable host execution. Require approvals on outbound transfers and privilege escalations.</p>
+            </div>
+
+            <h3>Detection and Response</h3>
+            <p>
+                Treat agents like production systems. Alert on unexpected config flips (approvals off, host exec on), unusual outbound requests, and anomalous file activity. Keep incident playbooks ready: revoke tokens, isolate the gateway, rotate secrets, review logs, and restore from clean baselines.
+            </p>
+
+            <div class="cta-section" style="text-align: center; margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Build an Agent You Can Trust</h2>
+                <p>Agency earns trust through engineering. Define outcomes, limit permissions, protect secrets, and review actions. Autonomy without guardrails is a liability; with guardrails, it becomes leverage.</p>
+            </div>
+
+            <h2 style="margin-top: 2rem;">Continue Reading</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-agent-security-nightmare" style="color: var(--primary-color); text-decoration: none;">Security Reality</a></h3>
+                    <p>A grounded analysis of risks, policies, and practices that work.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-trust-secrets" style="color: var(--primary-color); text-decoration: none;">Trust & Secrets</a></h3>
+                    <p>Least privilege, approvals, audit trails, and credential rotation.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-rce-cve-2026-25253" style="color: var(--primary-color); text-decoration: none;">CVE‑2026‑25253</a></h3>
+                    <p>One‑click RCE chain, fixes, and operator actions to harden.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/troubleshoot/" style="color: var(--primary-color); text-decoration: none;">Troubleshooting Hub</a></h3>
+                    <p>From “not working” to “reliable”: diagnostics and quick fixes.</p>
+                </div>
+            </div>
+            <h2 style="margin-top: 2rem;">Recent Analysis</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/security/gemini-cookie-privacy-case" style="color: var(--primary-color); text-decoration: none;">Gemini Cookie Case</a></h3>
+                    <p>Analysis of token privacy and "consent" in agentic interfaces.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/security/moltbot-security-breach" style="color: var(--primary-color); text-decoration: none;">Moltbot Breach</a></h3>
+                    <p>The security wakeup call for the evolving agentic ecosystem.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/security/clawdbot-gap-hype-reality" style="color: var(--primary-color); text-decoration: none;">Hype vs. Reality</a></h3>
+                    <p>The gap between AI assistant promises and security reality.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/security/openclaw-agentic-future-case" style="color: var(--primary-color); text-decoration: none;">Agentic Future</a></h3>
+                    <p>How OpenClaw defined the future of autonomous AI.</p>
+                </div>
+            </div>
+
+        </article>
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded via JS -->
+    </footer>
+
+    <!-- JS -->
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

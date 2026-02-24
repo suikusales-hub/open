@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw - Stop Chatting. Start Doing.</title>
+    <meta name="description" content="The open-source autonomous agent infrastructure that lives on your machine and talks to your favorite chat apps. Stop chatting. Start doing.">
+    <link rel="canonical" href="https://openclaw.bz/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+    
+    <!-- Scripts -->
+    <script>
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            
+            // Toggle current
+            item.classList.toggle('active');
+            
+            // Optional: Close others if desired, but for this content keeping multiple open might be useful.
+            // Uncomment to enforce single open item:
+            /*
+            document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) {
+                    otherItem.classList.remove('active');
+                }
+            });
+            */
+        }
+    </script>
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" style="padding: 80px 20px; text-align: center;">
+            <h1 class="jump-text" style="font-size: 3rem; margin-bottom: 0.5em;">Stop Chatting. Start Doing.</h1>
+            <p class="hero-sub" style="font-size: 1.25rem; width: 100%; max-width: 1200px; margin: 0 auto 2.5rem; color: var(--text-color);">
+                The open-source autonomous agent infrastructure that lives on <strong>your</strong> machine and talks to your favorite chat apps.
+            </p>
+            <div class="cta-group" style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+            <div style="text-align: left; width: 100%; max-width: 1200px; margin: 2rem auto; padding: 2.5rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 4px;">
+                <h3 style="color: var(--primary-color); margin-top: 0; font-size: 1.5rem;">The End of the Chatbot Era</h3>
+                <p style="margin-bottom: 1.5rem;">For too long, the AI revolution has been trapped inside a text box. We marvel at models that can write poetry or debug code, yet we remain the manual bridge between their intelligence and the real world. We copy, we paste, we switch tabs. We are the bottleneck. The "Chat" paradigm—passive, conversational, and disconnected from execution—has reached its limit. It is a toy, not a tool.</p>
+
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; border-left: 3px solid var(--primary-color); padding-left: 1rem;"><strong>OpenClaw represents the next epoch: The Agentic Shift.</strong></p>
+                <p style="margin-bottom: 1.5rem;">This is not another chatbot. OpenClaw is autonomous infrastructure that lives on your machine, fundamentally changing the human-AI relationship from consultation to delegation. You don't ask OpenClaw for advice; you assign it labor. You say "deploy this," and it navigates your terminal. You say "research this," and it browses the web, understanding the DOM like a human would. You say "fix this," and it modifies the file directly.</p>
+
+                <h3 style="color: var(--success-color); font-size: 1.3rem;">Why This Changes Everything</h3>
+                <p style="margin-bottom: 1.5rem;">OpenClaw solves the "Last Mile" problem of Artificial Intelligence. LLMs have the reasoning capacity, but they lack hands. OpenClaw provides those hands—secure, local, and controllable. It integrates with the tools you rely on: your filesystem, your browser, your CLI, and your messaging platforms like Slack, Discord, and Telegram. It turns your entire operating system into an API for intelligence.</p>
+
+                <p style="margin-bottom: 1.5rem;">This is epoch-making because it restores <strong>Digital Sovereignty</strong>. In a world of closed-source SaaS and data-mining cloud agents, OpenClaw stands for ownership. It runs on your hardware. Your credentials, your code, and your private data never leave your infrastructure. This trust allows you to deploy agents into sensitive, high-value workflows that you would never expose to a cloud provider.</p>
+
+                <h3 style="color: var(--warning-color); font-size: 1.3rem;">The Ultimate Convenience</h3>
+                <p style="margin-bottom: 1.5rem;">True convenience isn't just saving a click; it's saving cognitive load. Imagine a workforce that scales infinitely, never sleeps, and costs nothing but electricity. An OpenClaw agent can monitor logs overnight, triage emails before you wake, and prep your daily briefing. It doesn't just make you faster; it multiplies you. It turns a freelancer into an agency, and a developer into a CTO.</p>
+                
+                <p style="margin-bottom: 0;">The era of idle chatter is over. The era of autonomous action has begun. <strong style="color: var(--primary-color);">Stop Chatting. Start Doing.</strong></p>
+            </div>
+                <a href="https://openclaw.bz/skills/" class="btn btn-secondary" style="margin-top: 1rem;">Browse the Skills</a>
+            </div>
+        </section>
+
+        <!-- Three Pillars Section -->
+        <section class="feature-section" style="margin-bottom: 4rem;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Core Pillars</h2>
+            <div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="card">
+                    <h3 style="border-left: 3px solid var(--text-muted);">Local-First Sovereignty</h3>
+                    <p>Your AI, hosted by you. <strong>Your</strong> credentials and data never leave your infrastructure.</p>
+                </div>
+                <div class="card">
+                    <h3 style="border-left: 3px solid var(--text-muted);">Unified Messaging Gateway</h3>
+                    <p>Reach your agent anywhere—WhatsApp, Telegram, Slack, or Discord. It’s the assistant that lives in your pocket.</p>
+                </div>
+                <div class="card execution-module">
+                    <h3 style="border-left: 3px solid var(--success-color);">Absolute Autonomy</h3>
+                    <p>Not just a chatbot. OpenClaw executes shell commands, manages files, and navigates the web like a pro.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Edge Section -->
+        <section class="tech-edge-section" style="margin-bottom: 4rem;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Technical Edge</h2>
+            <div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">Semantic Snapshots™</h3>
+                    <p>Stop wasting tokens on screenshots. OpenClaw understands the web via ARIA accessibility trees.</p>
+                    <div style="margin-top: 1rem; padding: 0.5rem; background: rgba(0, 255, 65, 0.1); border-left: 2px solid var(--success-color);">
+                        <strong style="color: var(--success-color);">95% Cost Reduction</strong> compared to vision-based agents.
+                    </div>
+                </div>
+                <div class="card execution-module">
+                    <h3 style="border-left: 3px solid var(--success-color);">Lane-Based Execution</h3>
+                    <p>Atomic task handling. Our proprietary Lane Queue system ensures zero race conditions, even with complex background cron jobs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Molt Concept Section -->
+        <section class="molt-section" style="margin-bottom: 4rem; text-align: center;">
+            <div class="quote-box" style="border-color: var(--primary-color); background: linear-gradient(135deg, rgba(227, 38, 54, 0.1), transparent);">
+                <h2 style="color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">The Lobster Has Molted.</h2>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                    From a weekend experiment to a global standard. OpenClaw represents the evolution of personal AI: Shedding the shells of closed-source SaaS to embrace a boundless, agentic future.
+                </p>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="social-proof-section" style="margin-bottom: 4rem; text-align: center;">
+            <h2 style="margin-bottom: 2rem;">Built by the "Claw Crew"</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+                <div class="stat-item">
+                    <strong style="font-size: 2rem; display: block; color: var(--primary-color);">150K+</strong>
+                    <span style="color: var(--text-muted); text-transform: uppercase;">GitHub Stars</span>
+                </div>
+                <div class="stat-item">
+                    <strong style="font-size: 2rem; display: block; color: var(--primary-color);">50+</strong>
+                    <span style="color: var(--text-muted); text-transform: uppercase;">Contributors</span>
+                </div>
+                <div class="stat-item">
+                    <strong style="font-size: 2rem; display: block; color: var(--primary-color);">1,000+</strong>
+                    <span style="color: var(--text-muted); text-transform: uppercase;">Community Skills</span>
+                </div>
+            </div>
+            <div class="card" style="max-width: 600px; margin: 0 auto; border-color: var(--text-muted);">
+                <h3>Moltbook Integration</h3>
+                <p>"Where agents socialize while you sleep."</p>
+            </div>
+        </section>
+
+        <!-- Security Intelligence Section -->
+        <section class="security-intelligence-section" style="margin-bottom: 4rem;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--warning-color);">Security Intelligence</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--text-muted);">
+                Critical analysis of the agentic threat landscape. We don't just build agents; we secure them.
+            </p>
+            <div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">Moltbot Breach</h3>
+                    <p>The security wakeup call for the evolving agentic ecosystem.</p>
+                    <a href="https://openclaw.bz/security/moltbot-security-breach" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Read Analysis</a>
+                </div>
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">Hype vs. Reality</h3>
+                    <p>Deployment paths, hidden costs, and hardening steps for Clawabot.</p>
+                    <a href="https://openclaw.bz/security/clawdbot-gap-hype-reality" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Read Analysis</a>
+                </div>
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">Gemini Cookie Case</h3>
+                    <p>Analysis of token privacy and "consent" in agentic interfaces.</p>
+                    <a href="https://openclaw.bz/security/gemini-cookie-privacy-case" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Read Analysis</a>
+                </div>
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">The Agentic Future</h3>
+                    <p>How OpenClaw defined the future of autonomous AI.</p>
+                    <a href="https://openclaw.bz/security/openclaw-agentic-future-case" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Read Analysis</a>
+                </div>
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">Zero Trust Localhost</h3>
+                    <p>Defining boundaries for autonomous agents running locally.</p>
+                    <a href="https://openclaw.bz/security/zero-trust-localhost" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Read Analysis</a>
+                </div>
+                <div class="card security-module">
+                    <h3 style="border-left: 3px solid var(--warning-color);">Supply Chain Defense</h3>
+                    <p>Verifying the ecosystem and preventing skill injection attacks.</p>
+                    <a href="https://openclaw.bz/security/supply-chain-defense" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Read Analysis</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Content Section -->
+        <section class="seo-content-section" style="margin-bottom: 4rem; padding: 0 20px;">
+            <!-- Main SEO Title -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem;">OpenClaw: The High-Performance, Local-First Personal AI Assistant</h2>
+                <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 2rem;">
+                    Take back control of your data with the viral open-source agent that runs where you do.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://github.com/openclaw/openclaw" class="btn btn-primary" style="padding: 12px 24px; background: var(--glass-bg); border: 1px solid var(--primary-color); color: var(--text-color); border-radius: 4px; text-decoration: none;">View on GitHub — 134k+ Stars</a>
+                    <a href="https://docs.openclaw.ai" class="btn btn-secondary" style="padding: 12px 24px; background: transparent; border: 1px solid var(--text-muted); color: var(--text-muted); border-radius: 4px; text-decoration: none;">Read the Docs</a>
+                </div>
+            </div>
+
+            <!-- What is OpenClaw -->
+            <div style="max-width: 1000px; margin: 0 auto 4rem;">
+                <h3 style="color: var(--success-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">What is OpenClaw?</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
+                    <strong>OpenClaw</strong> is a personal AI assistant that runs <span style="color: var(--primary-color);">locally</span> on your hardware. Unlike cloud-based assistants, OpenClaw ensures your messages, files, and secrets never leave your machine. Whether it’s clearing your inbox, managing your calendar, or automating complex workflows, OpenClaw executes tools directly in your environment—giving you <strong>100% data sovereignty</strong>.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted);">
+                    Formerly known as <em>Moltbot</em> and <em>Clawdbot</em>, OpenClaw has quickly become one of the most starred AI projects on GitHub, powered by a robust community and a transparent codebase.
+                </p>
+            </div>
+
+            <!-- Why Choose OpenClaw (Grid) -->
+            <div style="margin-bottom: 4rem;">
+                <h3 style="text-align: center; margin-bottom: 2rem;">Why Choose OpenClaw?</h3>
+                <div class="card-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                    <!-- Point 1 -->
+                    <div class="card" style="border-top: 3px solid var(--primary-color);">
+                        <h4>1. 29+ Messaging Channels</h4>
+                        <p>Talk to your AI on the platforms you already use. OpenClaw supports WhatsApp, Telegram, Discord, Slack, iMessage, and more through its flexible channel plugin system.</p>
+                    </div>
+                    <!-- Point 2 -->
+                    <div class="card" style="border-top: 3px solid var(--success-color);">
+                        <h4>2. Lane-Based Concurrency</h4>
+                        <p>Experience a "starvation-free" system. OpenClaw partitions work into independent lanes (Main, Cron, Subagent, and Nested), ensuring a heavy background task—like a scheduled email digest—never blocks your real-time chat.</p>
+                    </div>
+                    <!-- Point 3 -->
+                    <div class="card" style="border-top: 3px solid var(--warning-color);">
+                        <h4>3. Efficient Browser Automation</h4>
+                        <p>OpenClaw uses <strong>Semantic Snapshots</strong> instead of heavy screenshots. By analyzing the page’s accessibility tree, the agent understands web elements using 99% fewer tokens, making browser automation faster and more cost-effective.</p>
+                    </div>
+                    <!-- Point 4 -->
+                    <div class="card" style="border-top: 3px solid var(--primary-color);">
+                        <h4>4. Human-in-the-Loop Security</h4>
+                        <p>You are the final authority. For any consequential action, such as a <code>git push</code> or sensitive file modification, OpenClaw sends a push notification to your phone for approval.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Specs & Privacy (Two Columns) -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+                <!-- Tech Specs -->
+                <div class="quote-box" style="border-left: 4px solid var(--success-color);">
+                    <h3 style="color: var(--success-color); margin-top: 0;">Technical Specifications</h3>
+                    <p style="margin-bottom: 1rem;">Built for developers who demand stability and transparency.</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 0.8rem;"><strong>Codebase:</strong> 40,000+ lines of high-quality TypeScript.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong>Requirements:</strong> Node.js 22+ and npm/pnpm.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong>Architecture:</strong> WebSocket Gateway on port 18789 for seamless client-server coordination.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong>Memory:</strong> Local SQLite-powered vector search and plain-text Markdown memories stored in <code>~/.openclaw/</code>.</li>
+                        <li><strong>Execution:</strong> Choose between Sandbox mode (Docker isolation), Host mode, or Remote mode for paired devices.</li>
+                    </ul>
+                </div>
+
+                <!-- Privacy -->
+                <div class="quote-box" style="border-left: 4px solid var(--warning-color);">
+                    <h3 style="color: var(--warning-color); margin-top: 0;">Privacy by Construction</h3>
+                    <p style="margin-bottom: 1rem;">In OpenClaw, protocols are commodities and isolation is the standard.</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 0.8rem;"><strong>Zero Cloud Servers:</strong> Your data lives in your local directory.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong>Greppable History:</strong> All session transcripts are stored as JSONL files—easy to search, easy to back up.</li>
+                        <li><strong>Identity Linking:</strong> Map your identity across platforms; OpenClaw remembers you whether you message from Telegram or Signal.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div style="text-align: center; padding: 3rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 8px;">
+                <h2 style="color: var(--primary-color); margin-bottom: 1rem;">Ready to join the lobster way?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">OpenClaw is MIT-licensed and 100% open-source. Stop being the product and start owning the tool.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://github.com/openclaw/openclaw" class="btn btn-primary" style="padding: 12px 24px; background: var(--primary-color); color: #fff; border: none; border-radius: 4px; text-decoration: none; font-weight: bold;">Get Started on GitHub</a>
+                    <a href="https://discord.gg/openclaw" class="btn btn-secondary" style="padding: 12px 24px; background: transparent; border: 1px solid var(--text-color); color: var(--text-color); border-radius: 4px; text-decoration: none;">Join the Discord Community</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded via JS -->
+    </footer>
+
+    <!-- JS -->
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

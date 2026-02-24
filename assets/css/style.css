@@ -1,0 +1,367 @@
+:root {
+    /* Core Palette */
+    --bg-color: #080808;       /* Obsidian */
+    --primary-color: #E32636;  /* Claw Red */
+    --accent-color: #E32636;   /* Unified with Primary for minimal look, or use variations */
+    --success-color: #00FF41;  /* Console Green - Execution */
+    --warning-color: #FFD700;  /* Alert Gold - Security */
+    --text-color: #F0F0F0;     /* High readability off-white */
+    --text-muted: #888888;     /* Industrial grey */
+    
+    /* UI Variables */
+    --header-height: 64px;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(12px);
+    --card-radius: 4px;        /* Sharp/Industrial corners */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 18px;
+    /* Subtle grid texture for industrial feel */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color);
+    font-weight: 600;
+    letter-spacing: -0.02em; /* Modern, tight tracking */
+    margin-top: 1.5em;
+    margin-bottom: 0.75em;
+}
+
+h1 {
+    font-size: 28px;
+    color: var(--primary-color); /* Branding */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 0.2em;
+}
+
+.site-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    border-bottom: 1px solid transparent;
+}
+
+a:hover {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Layout */
+main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Glassmorphism Header */
+header {
+    background: rgba(8, 8, 8, 0.7);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, var(--primary-color), var(--success-color), var(--warning-color), var(--primary-color)) 1;
+    box-shadow: 0 4px 20px rgba(227, 38, 54, 0.2);
+    height: var(--header-height);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 48px;
+    width: auto;
+    filter: none; /* Restore original color */
+    transition: filter 0.3s ease, transform 0.3s ease, drop-shadow 0.3s ease;
+}
+
+.logo:hover img {
+    /* Cyberpunk glitch/glow effect */
+    filter: brightness(1.2) drop-shadow(0 0 8px var(--primary-color)) drop-shadow(-2px -2px 0 var(--success-color));
+    transform: scale(1.05);
+    animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes glitch-skew {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 2px) }
+    40% { transform: translate(-2px, -2px) }
+    60% { transform: translate(2px, 2px) }
+    80% { transform: translate(2px, -2px) }
+    100% { transform: translate(0) }
+}
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border: none;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(227, 38, 54, 0.4); /* Red Glow */
+}
+
+/* Defensive Design: Cards & Modules */
+.card, .quote-box, .step-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 20px;
+    color: var(--text-color);
+    border-left: 3px solid var(--primary-color);
+    padding-left: 12px;
+}
+
+/* Security Modules (Gold) */
+.card.security-module, .quote-box.security {
+    border-color: rgba(255, 215, 0, 0.3);
+}
+.card.security-module:hover {
+    border-color: var(--warning-color);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+}
+
+/* Execution/Success Modules (Green) */
+.card.execution-module {
+    border-color: rgba(0, 255, 65, 0.3);
+}
+.card.execution-module:hover {
+    border-color: var(--success-color);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+}
+
+/* Accordion (Industrial Style) */
+.accordion {
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background: var(--glass-bg);
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.accordion-header:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary-color);
+}
+
+.accordion-content {
+    display: none;
+    padding: 24px;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.2); /* Darker inner content */
+    font-size: 16px;
+    color: #ccc;
+}
+
+.accordion-item.active .accordion-content {
+    display: block;
+}
+
+/* Code Blocks (Terminal Style) */
+pre, code {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 4px;
+}
+
+pre {
+    padding: 16px;
+    overflow-x: auto;
+    color: var(--success-color); /* Matrix green text for code by default */
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(227, 38, 54, 0.4);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #c01b2b; /* Darker red */
+    box-shadow: 0 0 25px rgba(227, 38, 54, 0.6);
+}
+
+.btn-secondary {
+    border-color: var(--glass-border);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-color);
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+}
+
+/* Images */
+.feature-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--glass-border);
+    margin-top: 16px;
+}
+
+/* Footer */
+footer {
+    background: #050505;
+    padding: 60px 20px;
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(90deg, var(--warning-color), var(--success-color), var(--primary-color)) 1;
+    box-shadow: 0 -4px 20px rgba(0, 255, 65, 0.1);
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.footer-links a {
+    margin: 0 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Utilities */
+.text-red { color: var(--primary-color); }
+.text-green { color: var(--success-color); }
+.text-gold { color: var(--warning-color); }
+
+/* Animation: Breathing Status */
+@keyframes breathe {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; text-shadow: 0 0 10px var(--primary-color); }
+    100% { opacity: 0.7; }
+}
+
+.jump-text {
+    animation: breathe 3s infinite ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-container { padding: 0 15px; }
+    nav ul { gap: 16px; }
+    main { padding: 20px 15px; }
+    h1 { font-size: 24px; }
+}

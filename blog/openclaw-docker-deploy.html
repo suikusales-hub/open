@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy OpenClaw with Docker: Compose, Security, and Upgrades</title>
+    <meta name="description" content="An original, practical guide to running OpenClaw with Docker: compose anatomy, volumes and secrets, safe networking, logs and upgrades, plus WSL2 tips.">
+    <link rel="canonical" href="https://openclaw.bz/blog/openclaw-docker-deploy">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">Deploy OpenClaw with Docker</h1>
+            <p class="hero-sub" style="color:#cccccc;">Compose, security, and upgrades—done right</p>
+        </section>
+
+        <div class="feature-image-container" style="max-width: 1100px; margin: 0 auto 2rem;">
+            <img src="https://openclaw.bz/assets/img/Docker_105512_537.png" alt="OpenClaw Docker Deploy Feature" class="feature-image" style="width:100%; height:auto; display:block; border: 1px solid var(--border-color, #1a1a1a); box-shadow: 0 0 16px rgba(0, 243, 255, 0.15);">
+        </div>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    Dockerizing OpenClaw makes the runtime predictable: same environment, easy upgrades, safer defaults. The trick is to treat it like production—compose your services, keep secrets out of images, and avoid exposing the gateway broadly.
+                </p>
+            </div>
+
+            <h2>Why Docker for OpenClaw</h2>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Isolation and reproducibility: identical runtime across machines.</li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Simple upgrades: pull new images, restart cleanly, roll back if needed.</li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Security posture: keep host permissions narrow; containerize tool execution.</li>
+            </ul>
+
+            <h2>Compose Anatomy (Minimal)</h2>
+            <p>A minimal compose file that mounts your OpenClaw workspace, binds the local dashboard, and defines healthchecks:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>services:
+  openclaw-gateway:
+    image: openclaw/gateway:latest
+    container_name: openclaw-gateway
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18789:18789"
+    volumes:
+      - ~/.openclaw:/home/openclaw/.openclaw
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:18789/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 6</code></pre>
+            <p>Bind to loopback to avoid public exposure; use a VPN/tunnel when remote access is required.</p>
+
+            <h2>Volumes and Secrets</h2>
+            <p>Do not bake credentials into images. Mount a dedicated workspace and use secret files:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Example secret mount (adjust paths)
+volumes:
+  - ~/.openclaw:/home/openclaw/.openclaw
+# Keep provider API keys in files under the workspace
+# Rotate tokens after upgrades or suspicious activity</code></pre>
+
+            <h2>Safe Networking Patterns</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Loopback First</h3>
+                    <p>Expose the dashboard on 127.0.0.1. Use SSH tunnels, Tailscale, or reverse proxies when accessing remotely.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Approvals On</h3>
+                    <p>Keep approvals enabled for privileged actions. Containerize tool execution by default.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Strict Access</h3>
+                    <p>Use separate browser profiles, avoid visiting unknown pages while logged into the Control UI, and rotate tokens routinely.</p>
+                </div>
+            </div>
+
+            <h2>Logs, Upgrades, and Health</h2>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Follow logs
+docker compose logs -f openclaw-gateway
+
+# Upgrade image
+docker compose pull openclaw-gateway
+docker compose up -d
+
+# Check status
+docker compose ps</code></pre>
+            <p>After upgrades, verify version in the dashboard and test a known safe workflow.</p>
+
+            <h2>WSL2 and Windows Notes</h2>
+            <ul style="margin-left:1.5rem;">
+                <li>Prefer WSL2 (Ubuntu) for better tooling compatibility.</li>
+                <li>For WhatsApp/Telegram providers, use Node runtime; avoid Bun where SDKs have known issues.</li>
+                <li>Access the dashboard via <code>http://127.0.0.1:18789/</code> within WSL or configure proper port forwarding.</li>
+            </ul>
+
+            <h2>Security Checklist</h2>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Run the latest gateway builds; upgrade promptly on security advisories.</li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Rotate gateway tokens; keep scopes narrow and audit usage.</li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Containerize tool execution; avoid host execution unless strictly needed.</li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">Do not expose the dashboard publicly; use private overlays for remote access.</li>
+            </ul>
+
+            <div class="cta-section" style="text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Ship a Dockerized Skill This Week</h2>
+                <p>Start with one workflow, keep secrets out of images, and iterate with logs and health checks.</p>
+            </div>
+        </article>
+    </main>
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

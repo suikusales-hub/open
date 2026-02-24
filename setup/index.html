@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Setup — Install, Secure, and Run Your AI Agent (Local or VPS)</title>
+    <meta name="description" content="OpenClaw Setup Guide: Recommended installation path, security essentials, and infrastructure choices (Local vs VPS) for your autonomous AI workforce.">
+    <link rel="canonical" href="https://openclaw.bz/setup/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="jump-text">OpenClaw Setup</h1>
+            <p class="hero-sub">Install, Secure, and Run Your AI Agent (Local or VPS)</p>
+            <p style="max-width: 800px; margin: 0 auto 2rem; color: #cccccc;">
+                OpenClaw is easiest to adopt when you treat setup like infrastructure: install once, secure it properly, and keep it running as a reliable gateway you can access from your devices and channels.
+            </p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box">
+                <p>
+                    This page walks you through the recommended installation path, the core components you’re configuring, and the infrastructure choices that matter most for stability and safety.
+                </p>
+            </div>
+
+            <!-- What setup means -->
+            <h2>What “Setup” Means in OpenClaw</h2>
+            <p>
+                OpenClaw isn’t just an app—it’s an agent gateway plus your model configuration, skills library, and messaging channels.
+            </p>
+            <p>
+                The gateway can execute actions (shell commands, file reads/writes, network requests, and messages) depending on what you enable, so setup is also where you define your security boundaries.
+            </p>
+            <p>
+                If you get the foundation right—gateway bind/auth, workspace, and channel policies—everything else (skills, monetization workflows, scaling) becomes easier.
+            </p>
+
+            <!-- Recommended Path -->
+            <h2>Recommended Path: The CLI Onboarding Wizard</h2>
+            <p>
+                The OpenClaw docs recommend starting with the CLI onboarding wizard (<code>openclaw onboard</code>) on macOS, Linux, or Windows via WSL2 (strongly recommended).
+            </p>
+            <div class="card-grid" style="margin: 2rem 0;">
+                <div class="card">
+                    <h3>One-Flow Config</h3>
+                    <p>Configures local/remote gateway, channels, skills, and workspace defaults in one guided flow.</p>
+                </div>
+                <div class="card">
+                    <h3>QuickStart</h3>
+                    <p>Keep safe defaults for immediate use with standard security settings.</p>
+                </div>
+                <div class="card">
+                    <h3>Advanced Mode</h3>
+                    <p>Full control over mode, workspace, gateway settings, daemon install, and skills.</p>
+                </div>
+            </div>
+
+            <!-- Key Defaults -->
+            <h2>Key Defaults You Should Understand</h2>
+            <p>These defaults affect security and debugging:</p>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                    <strong>Gateway Port:</strong> <code>18789</code> by default.
+                </li>
+                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                    <strong>Gateway Auth:</strong> Uses a token (auto-generated even on loopback).
+                </li>
+                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                    <strong>Tailscale Exposure:</strong> Off by default in QuickStart.
+                </li>
+                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 3px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                    <strong>Messaging DMs:</strong> Telegram/WhatsApp default to secure policies like allowlists/pairing flows.
+                </li>
+            </ul>
+
+            <!-- First Successful Run -->
+            <h2>First Successful Run: Start Gateway + Open Dashboard</h2>
+            <p>
+                After onboarding, if you installed the background service, the gateway should already be running; otherwise you can run it manually and verify status.
+            </p>
+            <p>
+                The docs show the local dashboard URL as <code>http://127.0.0.1:18789/</code> when running on loopback.
+            </p>
+            <div class="quote-box" style="border-color: var(--accent-color);">
+                <p>
+                    <strong>Note:</strong> If you visit the dashboard directly without authenticating, you may see an authentication error—this is expected behavior when auth is enabled.
+                </p>
+            </div>
+
+            <!-- Local vs VPS -->
+            <h2>Local vs VPS: Choose Your Infrastructure</h2>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                <div style="flex: 1; min-width: 300px; padding: 1.5rem; border: 1px solid var(--border-color);">
+                    <h3 style="color: var(--primary-color); margin-top: 0;">Local-First</h3>
+                    <p><strong>(Laptop, Workstation, Mac mini)</strong></p>
+                    <p>Best when you want privacy, low latency to your files, and simple iteration while you build skills.</p>
+                </div>
+                <div style="flex: 1; min-width: 300px; padding: 1.5rem; border: 1px solid var(--border-color);">
+                    <h3 style="color: var(--primary-color); margin-top: 0;">VPS Gateway</h3>
+                    <p><strong>(For 24/7 Availability)</strong></p>
+                    <p>Better fit for agencies and productized services that need to be reachable from multiple devices.</p>
+                </div>
+            </div>
+            <p>
+                In both cases, avoid treating the gateway like a public website; it’s a control plane for an agent that can act, so you should restrict exposure and use strong auth.
+            </p>
+
+            <!-- Security Essentials -->
+            <h2>⚠️ Security Essentials (Don’t Skip This)</h2>
+            <p>
+                OpenClaw can execute arbitrary shell commands, read/write files, access network services, and message people—so the primary risk is not “fancy hacking,” it’s someone being able to talk to your bot and trigger actions.
+            </p>
+            <p>OpenClaw’s security guidance focuses on:</p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                <li><strong>Inbound Access Controls:</strong> DM policies, allowlists/pairing.</li>
+                <li><strong>Tool “Blast Radius”:</strong> What the agent can do.</li>
+                <li><strong>Network Exposure:</strong> How the gateway is bound and authenticated.</li>
+            </ul>
+            <p>
+                <strong>A simple rule:</strong> do not expose the gateway broadly; keep it on loopback or behind a private network overlay, and rotate tokens/credentials if anything looks suspicious.
+            </p>
+
+            <!-- Channels & Dependencies -->
+            <h2>Channels and Dependencies</h2>
+            <p>
+                During onboarding, you can configure providers/channels such as Telegram, WhatsApp, Discord, Google Chat, Mattermost (plugin), and Signal.
+            </p>
+            <p>
+                If you plan to use WhatsApp/Telegram channels, the Getting Started docs note <strong>Node is recommended</strong> and Bun is not recommended due to known issues with some providers.
+            </p>
+            <p>
+                Treat channels like production integrations: start with one channel, validate pairing/allowlists, then add more once you’ve tested the workflow end-to-end.
+            </p>
+
+            <!-- Local Models (Ollama) -->
+            <h2>Local Models (Optional): Ollama Quick Setup</h2>
+            <div style="padding: 1.5rem; border: 1px dashed var(--primary-color); background: rgba(0, 0, 0, 0.3);">
+                <p>
+                    If you want to run models locally, Ollama provides a fast path:
+                </p>
+                <pre style="background: #111; padding: 1rem; border-radius: 4px; overflow-x: auto;"><code>ollama launch openclaw</code></pre>
+                <p>
+                    This configures OpenClaw to use Ollama and starts the gateway. If the gateway is already running, OpenClaw can auto-reload the configuration changes. (Alias <code>ollama launch clawdbot</code> also works).
+                </p>
+                <p style="margin-top: 1rem;">
+                    <em>Ollama’s docs also recommend using a context window of at least 64k tokens for OpenClaw use cases.</em>
+                </p>
+            </div>
+
+        </article>
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded via JS -->
+    </footer>
+
+    <!-- JS -->
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

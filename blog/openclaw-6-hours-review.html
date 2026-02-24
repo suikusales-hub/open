@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw: 6 Hours — A Pragmatic Review from a Builder</title>
+    <meta name="description" content="An original, practical rewrite inspired by a hands-on session: what worked in six hours with OpenClaw, where it struggled, and how to get reliable outcomes with guardrails and a builder’s checklist.">
+    <link rel="canonical" href="https://openclaw.bz/blog/openclaw-6-hours-review">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">OpenClaw: Six Hours With an Agent That Actually Does Things</h1>
+            <p class="hero-sub" style="color:#cccccc;">A builder’s review—what delivered, what needed polish</p>
+        </section>
+
+        <div class="feature-image-container" style="max-width: 1100px; margin: 0 auto 2rem;">
+            <img src="https://openclaw.bz/assets/img/openclaw-4342_270.png" alt="OpenClaw Six Hours Review Feature" class="feature-image" style="width:100%; height:auto; display:block; border: 1px solid var(--border-color, #1a1a1a); box-shadow: 0 0 16px rgba(0, 243, 255, 0.15);">
+        </div>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    Six hours is enough to separate “demo” from “work.” OpenClaw felt closer to work: a gateway on my machine, channels I already use, and Skills that ship outputs with guardrails. Here’s the candid take.
+                </p>
+            </div>
+
+            <h2>Setup: from install to dashboard</h2>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Install &amp; onboarding</h3>
+                <p>Installer + onboarding set up models and a gateway. The Control UI made status legible; health checks gave confidence.</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw --version
+openclaw onboard
+openclaw status
+openclaw gateway status</code></pre>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Model strategy</h3>
+                <p>Cloud keys were fast; local models kept costs predictable. Routing by outcome (coding/research/writing) mattered more than brand.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Channels</h3>
+                <p>WhatsApp/Telegram as control surfaces was the surprise win. Node runtime helped with provider SDK stability.</p>
+            </div>
+
+            <h2>What delivered in six hours</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Repeatable Skills</h3>
+                    <p>Packaging a briefing workflow with inputs/outputs turned “a good chat” into “a weekly deliverable.” Logs enabled iteration.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(255,0,255,0.06);">
+                    <h3>Computer access</h3>
+                    <p>Executing scripts and editing files on a dedicated host felt like a teammate at the keyboard—consistent and tireless.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Message‑native control</h3>
+                    <p>Steering from chats reduced context switching. Quick approvals and status posts made operations feel natural.</p>
+                </div>
+            </div>
+
+            <h2>Where it struggled (and fixes)</h2>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Provider quirks: WhatsApp/Telegram needed Node runtime and careful token setup. Fix: use official SDK paths and re‑login flows.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Governance drift: disabling approvals invited risk. Fix: keep approvals on for privileged actions; review logs daily.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Skill source trust: random skills varied in quality. Fix: audit third‑party skills, pin versions, and prefer vetted sources.
+                </li>
+            </ul>
+
+            <h2>Builder’s checklist for reliable outcomes</h2>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Pick one weekly workflow</h3>
+                <p>Define inputs/outputs and acceptable formats. Treat prompts as implementation details, not the product.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Constrain tools</h3>
+                <p>Enable only what the workflow needs. Expand capability deliberately with review checkpoints.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Log and iterate</h3>
+                <p>Inspect actions like CI jobs. Tighten guardrails as the workflow stabilizes.</p>
+            </div>
+
+            <h2>Safety practices that actually help</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Least privilege</h3>
+                    <p>Approvals on for privileged actions; prefer containerized execution to host commands.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Secrets discipline</h3>
+                    <p>Store tokens outside code/images; scope narrowly; rotate on upgrades or suspicion.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Safe surfaces</h3>
+                    <p>Bind the dashboard to loopback for local use; avoid browsing unknown pages while authenticated.</p>
+                </div>
+            </div>
+
+            <h2>Verdict</h2>
+            <p>
+                OpenClaw felt practical when scoped to one weekly deliverable and treated like production software. Autonomy compounded; cleverness mattered less than reliability. That’s the right trade if you want results, not demos.
+            </p>
+        </article>
+    </main>
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

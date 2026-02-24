@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix OpenClaw Installation Failed — Quick Guide to WSL2 Error 0x80370102</title>
+    <meta name="description" content="Fast, definitive fixes for WSL2 error 0x80370102 on Windows. Verify hardware, enable BIOS virtualization, reset Windows features, repair boot config, and handle nested virtualization.">
+    <link rel="canonical" href="https://openclaw.bz/troubleshoot/wsl2-error-0x80370102">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 2rem;">
+            <h1 class="jump-text">Fix OpenClaw Installation Failed — WSL2 Error 0x80370102</h1>
+            <p class="hero-sub" style="color:#cccccc;">Quick, Battle-Tested Guide</p>
+            <p style="max-width: 900px; margin: 0 auto; color: #cccccc;">
+                OpenClaw requires a full Linux kernel. Error <strong>0x80370102</strong> means Windows cannot start the VM for this kernel because <em>hardware virtualization</em> is disabled or blocked. Follow these five steps in order.
+            </p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 2rem 0; padding: 1.5rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    TL;DR: Verify CPU virtualization support → enable it in BIOS/UEFI → reset Windows features → fix bootloader hypervisor setting → use nested virtualization (VM hosts) or WSL1 fallback if your hardware is too old.
+                </p>
+            </div>
+
+            <h2>Step 1: Verify Hardware Support (Do This First)</h2>
+            <p>Ensure your CPU supports SLAT (Second Level Address Translation).</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Download Coreinfo (Microsoft Sysinternals)
+# Run in an Administrator Command Prompt
+.\coreinfo.exe -v</code></pre>
+                <p>Interpretation: <code>*</code> means Supported, <code>-</code> means Not Supported.</p>
+                <p><strong>Intel:</strong> Look for <code>VMX</code> and <code>EPT</code>. <strong>AMD:</strong> Look for <code>SVM</code> and <code>NP</code>.</p>
+                <p>If you see <code>-</code> for these, your hardware is too old for OpenClaw’s default mode—skip to the WSL1 fallback in Step 5.</p>
+            </div>
+
+            <h2>Step 2: Enable Virtualization in BIOS/UEFI</h2>
+            <p>This is the most common cause—many manufacturers ship virtualization disabled.</p>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>ASUS</h3>
+                    <p>F2/Del → Advanced Mode (F7) → Advanced → CPU Configuration → Intel VMX / AMD SVM</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Dell</h3>
+                    <p>F2 → Virtualization Support → Virtualization (Enable Intel Virtualization)</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>HP</h3>
+                    <p>F10 → Configuration (Consumer) or Security → System Security (Business) → VTx</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Lenovo</h3>
+                    <p>F1/F2 → Security or Configuration → Intel Virtualization Technology</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>MSI/Gigabyte</h3>
+                    <p>Del → Overclocking → CPU Features → SVM Mode / Intel Virtualization</p>
+                </div>
+            </div>
+            <p><em>Note:</em> Save changes (usually F10) and exit.</p>
+
+            <h2>Step 3: The “Toggle Fix” (Windows Features Stuck)</h2>
+            <p>If BIOS virtualization is enabled but errors persist, Windows features may be stuck. Use Optional Features to “toggle” them cleanly.</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <p>Press <strong>Win + R</strong>, type <code>optionalfeatures.exe</code>.</p>
+                <ul style="margin-left:1.5rem;">
+                    <li>Uncheck: <strong>Virtual Machine Platform</strong>, <strong>Windows Subsystem for Linux</strong>, and <strong>Hyper-V</strong> (if active).</li>
+                    <li><strong>Restart</strong> your computer.</li>
+                    <li>Open <code>optionalfeatures.exe</code> again and re-check: <strong>Virtual Machine Platform</strong> and <strong>Windows Subsystem for Linux</strong>.</li>
+                    <li><strong>Restart</strong> again.</li>
+                </ul>
+                <p>Alternatively, force-enable via PowerShell (Admin):</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
+            </div>
+
+            <h2>Step 4: Fix the Boot Configuration</h2>
+            <p>Sometimes the hypervisor exists but is disabled in the bootloader.</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># PowerShell (Admin)
+bcdedit /set hypervisorlaunchtype auto</code></pre>
+                <p>Restart your computer after applying.</p>
+            </div>
+
+            <h2>Step 5: Advanced Troubleshooting</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Scenario A: Running Inside a VM (Azure/Cloud)</h3>
+                    <p>You need <strong>Nested Virtualization</strong> to use WSL2.</p>
+                    <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Hyper-V Host
+Set-VMProcessor -VMName &lt;VMName&gt; -ExposeVirtualizationExtensions $true</code></pre>
+                    <p>On Azure, choose <strong>Dv3/Ev3</strong> series VMs. A-series does not support nested virtualization.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Scenario B: Nothing Works (Fail‑Safe)</h3>
+                    <p>If hardware won’t support WSL2, you can force OpenClaw to use WSL1. It’s slower, but it works.</p>
+                    <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># PowerShell (Admin)
+wsl --set-default-version 1</code></pre>
+                    <p>Retry the OpenClaw installation after switching.</p>
+                </div>
+            </div>
+
+            <h2>Stability Checklist</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">CPU virtualization supported (VMX/EPT on Intel, SVM/NP on AMD)</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">BIOS/UEFI virtualization enabled and saved</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Windows features toggled cleanly; WSL + VMP re‑enabled</li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Bootloader hypervisor set to <code>auto</code></li>
+                <li style="margin-bottom: 0.75rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);">Nested virtualization configured for VM hosts, or WSL1 fallback</li>
+            </ul>
+
+            <div class="cta-section" style="text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Back to Troubleshooting Overview</h2>
+                <a href="https://openclaw.bz/troubleshoot/" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">View All Fix Guides</a>
+            </div>
+        </article>
+    </main>
+
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

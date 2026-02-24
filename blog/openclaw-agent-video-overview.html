@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Video Overview — Agents That Actually Do Things</title>
+    <meta name="description" content="An original, practical rewrite inspired by the video: key takeaways about OpenClaw, how agents operate with guardrails, steps to start safely, and a full embedded video reference.">
+    <link rel="canonical" href="https://openclaw.bz/blog/openclaw-agent-video-overview">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">OpenClaw — Agents That Actually Do Things</h1>
+            <p class="hero-sub" style="color:#cccccc;">Highlights, lessons, and how to adopt safely</p>
+        </section>
+
+        <div class="feature-image-container" style="max-width: 1100px; margin: 0 auto 2rem;">
+            <img src="https://openclaw.bz/assets/img/from-OpenClaw_577.png" alt="OpenClaw Video Overview Feature" class="feature-image" style="width:100%; height:auto; display:block; border: 1px solid var(--border-color, #1a1a1a); box-shadow: 0 0 16px rgba(0, 243, 255, 0.15);">
+        </div>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    The point isn’t a “smarter chatbot.” It’s an agent with real tools and real guardrails—running on your machines, connected to your channels, shipping outcomes you can inspect and trust.
+                </p>
+            </div>
+
+            <h2>Full Video (Embedded)</h2>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 1px solid var(--primary-color); box-shadow: 0 0 16px rgba(0, 243, 255, 0.2);">
+                <iframe src="https://www.youtube.com/embed/eDIDysgEHUU" title="OpenClaw Agent Overview" style="position: absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+
+            <h2>Three Takeaways That Matter</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Runs on Your Machines</h3>
+                    <p>Gateway on a dedicated host, Control UI to steer, logs to audit. Less “tab in a browser,” more “automation with discipline.”</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(255,0,255,0.06);">
+                    <h3>Messaging‑Native</h3>
+                    <p>WhatsApp/Telegram/Discord as control surfaces so you can work from where you already are, not only in a bespoke dashboard.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Guardrails by Design</h3>
+                    <p>Approvals on, least‑privilege tools, and audit trails. Autonomy with a spine—so you can scale without getting burned.</p>
+                </div>
+            </div>
+
+            <h2>Builder’s Checklist (Start This Week)</h2>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">1) Install + open Control UI</h3>
+                <p>Run onboarding, confirm gateway health, and open the dashboard on the host.</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw status
+openclaw health
+openclaw gateway status</code></pre>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">2) Pick a model strategy</h3>
+                <p>Cloud API keys for fast start; local models for privacy/cost control. Route by outcome (coding/research/writing).</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">3) Add one channel</h3>
+                <p>Link WhatsApp via QR or configure Telegram/Discord tokens. Use Node runtime when provider SDKs require it.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">4) Ship one Skill</h3>
+                <p>Define inputs/outputs, enable only required tools, review logs, and iterate to reliability.</p>
+            </div>
+
+            <h2>Safety Practices (Reality Check)</h2>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Least privilege for tools; approvals on for privileged actions; prefer containerized execution.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Secrets outside code/images; narrow scopes; rotate on upgrades or suspicion.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Safe surfaces: bind dashboard to loopback for local use; avoid browsing unknown pages while authenticated.
+                </li>
+            </ul>
+
+            <div class="cta-section" style="text-align: center; margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Build One Useful Skill This Week</h2>
+                <p>Pick a small workflow. Constrain permissions. Log outcomes. Reliability &gt; cleverness.</p>
+            </div>
+
+            <h2 style="margin-top: 2rem;">Continue Reading</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-breakout-video" style="color: var(--primary-color); text-decoration: none;">Breakout Video</a></h3>
+                    <p>Why agents feel different—and a full embedded reference.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-actually-does-things" style="color: var(--primary-color); text-decoration: none;">From Chat to Outcomes</a></h3>
+                    <p>Where agents are actually useful.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/what-is-openclaw" style="color: var(--primary-color); text-decoration: none;">What Is OpenClaw?</a></h3>
+                    <p>Models, skills, channels, and guardrails—clearly explained.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-install-first-chat" style="color: var(--primary-color); text-decoration: none;">Installation → First Chat</a></h3>
+                    <p>Step-by-step to a reliable agentic session.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-docker-deploy" style="color: var(--primary-color); text-decoration: none;">Deploy with Docker</a></h3>
+                    <p>Compose, secrets, networking, logs, and upgrades—production-ready.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-agent-security-nightmare" style="color: var(--primary-color); text-decoration: none;">Security Reality</a></h3>
+                    <p>Concrete practices that actually protect you.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/blog/openclaw-rce-cve-2026-25253" style="color: var(--primary-color); text-decoration: none;">CVE‑2026‑25253 Fix Guide</a></h3>
+                    <p>One‑click RCE chain analysis and remediation checklist.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

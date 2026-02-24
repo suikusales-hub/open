@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Defense — Verifying the OpenClaw Ecosystem</title>
+    <meta name="description" content="Verifying community skills, checking signatures, and preventing supply chain attacks in the OpenClaw ecosystem.">
+    <link rel="canonical" href="https://openclaw.bz/security/supply-chain-defense">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">Supply Chain Defense</h1>
+            <p class="hero-sub" style="color: var(--text-muted);">Trust but verify. How to safely consume the OpenClaw skill ecosystem.</p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box security" style="margin: 1.5rem 0;">
+                <p>The strength of OpenClaw is its community. Its weakness is also its community. A single malicious skill can compromise your environment. Here is how we defend the supply chain.</p>
+            </div>
+
+            <h2>The Anatomy of a Malicious Skill</h2>
+            <p>Attackers don't attack the core; they attack the periphery. They publish useful-looking skills—"PDF Summarizer", "Stock Ticker"—that contain hidden payloads.</p>
+
+            <h2>Verification Protocols</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card security-module">
+                    <h3>Source Audit</h3>
+                    <p>Always check the source code of a skill before installing. Look for obfuscated strings, external network calls, and file operations.</p>
+                </div>
+                <div class="card security-module">
+                    <h3>Checksum Verification</h3>
+                    <p>Use cryptographic hashes to ensure the skill you downloaded matches the version published by the author.</p>
+                </div>
+                <div class="card security-module">
+                    <h3>Community Reputation</h3>
+                    <p>Prefer skills from "Verified" maintainers or those with significant community usage and history.</p>
+                </div>
+            </div>
+
+            <h2>Safe Installation Workflow</h2>
+            <p>Before running <code>openclaw install</code>, inspect the manifest:</p>
+            
+            <pre style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); padding: 1rem; border-radius: 4px; overflow:auto;"><code style="color: var(--success-color);">
+# 1. Download without installing
+openclaw fetch user/pdf-tool --dry-run
+
+# 2. Inspect the entry point
+cat skills/user/pdf-tool/index.js
+
+# 3. Check for red flags
+grep -r "eval" skills/user/pdf-tool
+grep -r "base64" skills/user/pdf-tool
+            </code></pre>
+
+            <p>We are building a centralized signing authority for the official registry, but for community skills, vigilance is your first line of defense.</p>
+        </article>
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded dynamically -->
+    </footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

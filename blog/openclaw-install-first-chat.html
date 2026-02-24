@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Tutorial: Installation to Your First Chat (Builder’s Edition)</title>
+    <meta name="description" content="A practical, original walkthrough to install OpenClaw, configure a model, start the gateway, connect the dashboard, and run your first reliable chat—plus safety and troubleshooting.">
+    <link rel="canonical" href="https://openclaw.bz/blog/openclaw-install-first-chat">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text">OpenClaw Tutorial: Installation → First Chat</h1>
+            <p class="hero-sub" style="color:#cccccc;">Get from zero to a reliable agentic session</p>
+        </section>
+
+        <div class="feature-image-container" style="max-width: 1100px; margin: 0 auto 2rem;">
+            <img src="https://openclaw.bz/assets/img/ScreenShot_OpenClaw_583.png" alt="OpenClaw Tutorial Feature" class="feature-image" style="width:100%; height:auto; display:block; border: 1px solid var(--border-color, #1a1a1a); box-shadow: 0 0 16px rgba(0, 243, 255, 0.15);">
+        </div>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    The goal is simple: install OpenClaw, connect a model, open the dashboard, and ship a first outcome. No fluff—just steps that work, with guardrails you’ll want later.
+                </p>
+            </div>
+
+            <h2>1) Install the CLI</h2>
+            <p>Use the official installer for your OS and verify the version:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw --version
+openclaw --help</code></pre>
+
+            <h2>2) Run Onboarding</h2>
+            <p>Onboarding sets up model/auth, gateway basics, and workspace defaults:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw onboard</code></pre>
+            <p>Pick a model strategy that fits your constraints:</p>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Cloud‑First</h3>
+                    <p>Fast start with reliable models; manage API keys and costs.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(255,0,255,0.06);">
+                    <h3>Local‑First</h3>
+                    <p>Privacy and predictable costs; ensure runtime and GPU/CPU support.</p>
+                </div>
+            </div>
+
+            <h2>3) Start the Gateway and Open the Dashboard</h2>
+            <p>Start the background service or run in foreground, then open the local UI:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw gateway start
+openclaw gateway status
+# Open dashboard on the gateway host:
+http://127.0.0.1:18789/</code></pre>
+            <p>If prompted, paste the gateway token into settings as <code>connect.params.auth.token</code>.</p>
+
+            <h2>4) Connect a Chat Channel (Optional)</h2>
+            <p>WhatsApp/Telegram/Discord let you control the agent from daily apps:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw channels list
+openclaw channels login
+openclaw pairing approve &lt;channel&gt; &lt;code&gt;</code></pre>
+            <p>For WhatsApp/Telegram, prefer Node runtime. Avoid Bun where provider SDKs have known issues.</p>
+
+            <h2>5) First Reliable Chat</h2>
+            <p>Open the dashboard and run a practical request with clear constraints:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>Draft a one‑page morning brief:
+- Today’s meetings
+- Three deadlines
+- Top three industry headlines</code></pre>
+            <p>Use <strong>/compact</strong> when threads get long to reclaim context.</p>
+
+            <h2>6) Turn It Into a Skill</h2>
+            <p>Package the workflow so you can reuse it weekly:</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Name the outcome</h3>
+                <p>Define inputs/outputs and acceptable formats.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Constrain tools</h3>
+                <p>Enable only what the skill needs. Expand scope deliberately.</p>
+            </div>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">Log and iterate</h3>
+                <p>Review actions, tighten guardrails, and version the skill.</p>
+            </div>
+
+            <h2>Safety Basics You Should Keep</h2>
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Keep approvals on for privileged actions; prefer containerized tool execution.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Use allowlists/pairing on chat channels; treat unknown DMs as untrusted input.
+                </li>
+                <li style="margin-bottom: 0.75rem; padding: 0.75rem; border-left: 3px solid var(--primary-color); background: rgba(0,243,255,0.05);">
+                    Log everything and rotate tokens when suspicious activity appears.
+                </li>
+            </ul>
+
+            <h2>Troubleshooting Quick Wins</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Dashboard won’t load</h3>
+                    <p>Verify gateway is running, open <code>http://127.0.0.1:18789/</code> on the gateway host, check auth token.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(255,0,255,0.06);">
+                    <h3>“No auth configured”</h3>
+                    <p>Rerun onboarding and configure model credentials; confirm profiles under <code>~/.openclaw/agents/&lt;agentId&gt;/agent/auth-profiles.json</code>.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color,#1a1a1a); padding:1rem; background: rgba(0,243,255,0.06);">
+                    <h3>Channels don’t respond</h3>
+                    <p>Link devices (QR), verify bot tokens, and use Node runtime for WhatsApp/Telegram providers.</p>
+                </div>
+            </div>
+
+            <div class="cta-section" style="text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Ship Your First Skill This Week</h2>
+                <p>Pick one workflow, constrain tools, and log outcomes. Reliability beats cleverness.</p>
+            </div>
+        </article>
+    </main>
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+    </body>
+    </html>

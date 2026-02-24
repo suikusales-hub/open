@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw: Fixing the "Systemctl Unavailable" Error in Docker & WSL</title>
+    <meta name="description" content="Resolve 'Systemctl Unavailable' errors for OpenClaw in Docker and WSL2. Use Docker Compose, enable native systemd in WSL, and advanced options for LXC/Proxmox. Includes video guide.">
+    <link rel="canonical" href="https://openclaw.bz/troubleshoot/systemctl-unavailable">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 2rem;">
+            <h1 class="jump-text">OpenClaw: Fixing the "Systemctl Unavailable" Error in Docker &amp; WSL</h1>
+            <p class="hero-sub" style="color:#cccccc;">Run services the right way in containers and WSL</p>
+            <p style="max-width: 900px; margin: 0 auto; color: #cccccc;">
+                If you see <strong>System has not been booted with systemd as init system</strong>, you’re calling a service manager in an environment that doesn’t support it. Here’s how to fix it—correctly—based on your setup.
+            </p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 2rem 0; padding: 1.5rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    Containers manage processes directly; WSL2 can run native systemd if enabled. Use Docker Compose in Docker, enable systemd in WSL, and apply advanced flags in LXC/Proxmox environments.
+                </p>
+            </div>
+
+            <h2>1) The Docker Solution: Use Docker Compose</h2>
+            <p>In Docker, you should never use <code>systemctl</code>. Docker manages processes via its engine—not via systemd inside the container. Use the official OpenClaw Docker workflow:</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Clone the repository
+git clone https://github.com/openclaw/openclaw.2.
+
+# Run setup
+./docker-setup.sh
+
+# Manage lifecycle with Compose
+docker compose up -d       # Start
+docker compose down        # Stop
+docker compose ps          # Status
+
+# Interact with OpenClaw (examples)
+docker compose exec openclaw-gateway node dist/index.js devices approve [ID]</code></pre>
+                <p>Compose files define services, health checks, volumes, and networks—the right way to run OpenClaw in Docker.</p>
+            </div>
+
+            <h2>2) The WSL2 Solution: Enable Native systemd</h2>
+            <p>If you run OpenClaw directly inside a WSL2 distro (Ubuntu/Debian) and want system services, enable systemd support.</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <p><strong>Requirement:</strong> Latest WSL (check in PowerShell: <code>wsl --version</code> should be <em>0.67.6+</em>).</p>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Inside WSL (Ubuntu/Debian)
+sudo nano /etc/wsl.conf
+
+# Add:
+[boot]
+systemd=true
+
+# Save and exit (Ctrl+O, Enter, Ctrl+X)
+
+# Critical step: Restart WSL from PowerShell
+wsl --shutdown
+
+# Re-open your terminal and verify
+systemctl list-unit-files --type=service</code></pre>
+                <p>After enabling, system services become available and the error disappears.</p>
+            </div>
+
+            <h2>3) Proxmox / LXC / Advanced Fix</h2>
+            <p>In unprivileged containers or environments where systemd cannot be enabled at the kernel level, use OpenClaw’s bypass flags or a mock.</p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code># Bypass user-level systemd requirements
+openclaw daemon install --system
+
+# If a script strictly requires `systemctl`, use a replacement
+# (mocks the command without an actual daemon)
+# docker-systemctl-replacement</code></pre>
+                <p>Use these options when systemd is not available due to container constraints.</p>
+            </div>
+
+            <h2>Summary: Which Fix Should I Use?</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Docker / Docker Desktop</h3>
+                    <p>Stop using <code>systemctl</code>. Use <strong>docker compose</strong> for lifecycle management.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>WSL2 (Ubuntu/Debian)</h3>
+                    <p>Enable <strong>systemd=true</strong> in <code>/etc/wsl.conf</code> and restart WSL.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Proxmox LXC</h3>
+                    <p>Use <strong>--system</strong> (or <strong>--force</strong>) flags in the CLI to bypass checks.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>VPS / Dedicated Server</h3>
+                    <p>Ensure you’re using a user/session with systemd permissions and a compatible init system.</p>
+                </div>
+            </div>
+
+            <div class="cta-section" style="text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Need help with docker-compose.yml?</h2>
+                <p>I can help you configure Compose for OpenClaw plugins and gateway.</p>
+                <a href="https://openclaw.bz/troubleshoot/" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Back to Troubleshooting Overview</a>
+            </div>
+
+            <h2 style="margin-top: 2rem;">How to Enable Systemd in WSL (Video)</h2>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 1px solid var(--primary-color); box-shadow: 0 0 16px rgba(0, 243, 255, 0.2);">
+                <iframe src="https://www.youtube.com/embed/o5FVP1pgljU" title="Enable systemd in WSL2" style="position: absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </article>
+    </main>
+
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

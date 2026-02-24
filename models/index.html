@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Models & LLMs — Choose, Configure, and Optimize Your AI Stack</title>
+    <meta name="description" content="Guide to OpenClaw models: configure local LLMs with Ollama or cloud APIs. Optimize your AI stack for cost, privacy, and performance.">
+    <link rel="canonical" href="https://openclaw.bz/models/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+    
+    <!-- Scripts -->
+    <script>
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+    </script>
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="jump-text">OpenClaw Models & LLMs</h1>
+            <p class="hero-sub">Choose, Configure, and Optimize Your AI Stack</p>
+            <p style="max-width: 800px; margin: 0 auto 2rem; color: #cccccc;">
+                OpenClaw is model-agnostic: you can connect it to multiple model providers, switch models per workflow, and evolve your stack as new models appear.
+            </p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box">
+                <p>
+                    This page is your practical guide to picking the right LLM for each task, setting up cloud or local inference, and keeping costs, latency, and safety under control as you scale from personal use to client delivery.
+                </p>
+            </div>
+
+            <!-- Why it matters -->
+            <h2>Why Your Model Choice Matters</h2>
+            <p>
+                In OpenClaw, the model is the “engine,” but your workflows, skills, and tool permissions determine what the agent can actually do.
+            </p>
+            <div class="card-grid" style="margin: 2rem 0;">
+                <div class="card">
+                    <h3>Reliability</h3>
+                    <p>Fewer retries and better instruction following.</p>
+                </div>
+                <div class="card">
+                    <h3>Cost Control</h3>
+                    <p>Lower token costs or free local inference.</p>
+                </div>
+                <div class="card">
+                    <h3>Risk Management</h3>
+                    <p>Route sensitive data to private local models.</p>
+                </div>
+            </div>
+
+            <!-- Cloud vs Local -->
+            <h2>The OpenClaw Model Landscape</h2>
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        Cloud Models (API Providers)
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            Typically easiest to start with: you bring an API key (or OAuth where supported) and get strong quality with minimal setup.
+                        </p>
+                        <p>
+                            <strong>Best for:</strong> complex reasoning, long-form writing, multilingual quality, and “first try” reliability—especially when client deadlines matter.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item active">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        Local Models (Ollama / Local Hardware)
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            Great when privacy, control, and predictable costs are the priority. OpenClaw supports local model setups through its gateway architecture.
+                        </p>
+                        <p>
+                            <strong>Ollama Integration:</strong> One of the quickest paths to local inference. The integration can configure OpenClaw to use Ollama and start the gateway for you.
+                        </p>
+                        <p>
+                            <em>Recommendation:</em> Use a large context window (at least 64k tokens) and models like <code>qwen3-coder</code>, <code>glm-4.7</code>, or <code>gpt-oss</code> variants.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Choose -->
+            <h2>How to Choose the “Right” Model</h2>
+            <p>Most users get the best results by routing work by outcome, not by brand name. Use this decision rule:</p>
+            
+            <ul style="list-style: none; padding: 0;">
+                <li class="card">
+                    <h3>Coding & Automation</h3>
+                    <p>Choose a strong coder model (tool use, structured outputs, low hallucination rate).</p>
+                </li>
+                <li class="card">
+                    <h3>Research & Summarization</h3>
+                    <p>Choose a model with large context and good citation discipline; pair it with your web/search tooling.</p>
+                </li>
+                <li class="card">
+                    <h3>Sales/Marketing Writing</h3>
+                    <p>Choose the model that matches your tone and produces fewer rewrites; quality matters more than speed.</p>
+                </li>
+                <li class="card security-module">
+                    <h3>Sensitive Data</h3>
+                    <p>Route to local models or stricter auth profiles, and limit tool permissions to reduce exposure.</p>
+                </li>
+            </ul>
+
+            <!-- Recommended Configurations -->
+            <h2>Recommended Starting Configurations</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        Tier 1: Fastest Start (Cloud-First)
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            You run the onboarding wizard, configure auth, and pick a default cloud model for most tasks.
+                        </p>
+                        <p>
+                            Ideal when you want results today and don’t want to manage GPUs, drivers, or local runtime constraints.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        Tier 2: Balanced (Cloud + Local)
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            You keep a premium cloud model as your “quality lane,” and add a local model for privacy-sensitive tasks and bulk processing.
+                        </p>
+                        <p>
+                            This is where OpenClaw shines: mixing providers based on sensitivity, cost, and latency.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        Tier 3: Power User (Local-First + Failover)
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            You run a strong local setup (often via Ollama), tune context length, and maintain one cloud model as a fallback.
+                        </p>
+                        <p>
+                            Great for agencies and builders who want predictable unit economics and fewer vendor dependencies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setup Pointers -->
+            <div class="card security-module" style="margin: 3rem 0;">
+                <h3 style="margin-top: 0;">⚠️ Setup Pointers You Should Not Skip</h3>
+                <ul style="margin-left: 1.5rem;">
+                    <li style="margin-bottom: 1rem;">
+                        <strong>Onboarding:</strong> Use <code>openclaw onboard</code> to set up model/auth, gateway settings, and workspace bootstrap.
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>Local Testing:</strong> Use <code>openclaw dashboard</code> to open the Control UI and chat locally at <code>http://127.0.0.1:18789/</code>.
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>Chat Channels:</strong> Node.js is recommended (Bun is not recommended due to known issues).
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong>Ollama Launch:</strong> Use <code>ollama launch openclaw</code> (or alias <code>ollama launch clawdbot</code>) for a one-command local start.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Cost & Reliability -->
+            <h2>Cost, Context & Reliability</h2>
+            <p>
+                If you want to make money with OpenClaw, your model strategy becomes your margin strategy.
+            </p>
+            <p>
+                <strong>Context Strategy:</strong> Large context windows increase token usage. Use them intentionally—reserve long-context models for tasks that truly need full-history reasoning. Split workflows: draft with a cheap model, polish with a premium one.
+            </p>
+            <p>
+                <strong>Reliability:</strong> Design skills with predictable inputs/outputs. Implement model failover early if uptime matters. Graceful degradation is better than single points of failure.
+            </p>
+
+            <h2 style="margin-top: 2rem;">Deep Dives &amp; Guides</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0,243,255,0.22); box-shadow: 0 0 16px rgba(0,255,128,0.35);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/models/best-large-language-models-for-openclaw" style="color: var(--primary-color); text-decoration: none;">Best LLMs for OpenClaw (2026)</a></h3>
+                    <p>Cloud vs local picks, budget tiers, and security considerations.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255,0,255,0.22); box-shadow: 0 0 16px rgba(0,255,128,0.35);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/models/kimi-k2-5-free-on-openclaw" style="color: var(--primary-color); text-decoration: none;">Kimi K2.5 Free on OpenClaw</a></h3>
+                    <p>Setup guide for free premium model integration with OpenClaw/Ollama.</p>
+                </div>
+            </div>
+
+        </article>
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded via JS -->
+    </footer>
+
+    <!-- JS -->
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

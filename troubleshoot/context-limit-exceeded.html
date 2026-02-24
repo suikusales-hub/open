@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Stopped Responding? How to Fix "Context Limit Exceeded" Errors</title>
+    <meta name="description" content="If your LLM stops responding with 'Context Limit Exceeded', fix it fast with OpenClaw's /compact command, pro-tips, and troubleshooting steps.">
+    <link rel="canonical" href="https://openclaw.bz/troubleshoot/context-limit-exceeded">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 2rem;">
+            <h1 class="jump-text">OpenClaw Stopped Responding? Fix "Context Limit Exceeded"</h1>
+            <p class="hero-sub" style="color:#cccccc;">Compact history, keep momentum</p>
+            <p style="max-width: 900px; margin: 0 auto; color: #cccccc;">
+                It’s the classic “too much of a good thing.” Your session gets long, ideas flow, then—silence or a blunt <strong>Context Limit Exceeded</strong> error. Your model is out of short‑term memory. Here’s the fast fix.
+            </p>
+        </section>
+
+        <article class="long-form-content">
+            <div class="quote-box" style="margin: 2rem 0; padding: 1.5rem; border: 1px solid var(--border-color, #1a1a1a); background: rgba(0, 243, 255, 0.05);">
+                <p>
+                    If your LLM stops responding, it’s not moody—it’s out of context window. Use <strong>/compact</strong> to summarize the conversation, reclaim tokens, and continue without losing the thread.
+                </p>
+            </div>
+
+            <h2>Why Is This Happening?</h2>
+            <p>
+                Every LLM has a <strong>Context Window</strong>—its short‑term memory. Each message and response consumes tokens. When the total exceeds the model’s limit, the AI can’t “read” the entire thread, and responses stall or error.
+            </p>
+
+            <h2>The Solution: The /compact Command</h2>
+            <p>
+                OpenClaw includes a built‑in feature to fix this without starting a brand‑new chat. <strong>/compact</strong> summarizes the conversation into a concise state and replaces the oversized history with that summary.
+            </p>
+            <div class="step-container" style="margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-color);">How to use it</h3>
+                <ul style="margin-left:1.5rem;">
+                    <li><strong>Identify the Stall:</strong> If you see “Context Limit” or mid‑sentence stops, focus the input box.</li>
+                    <li><strong>Type the Command:</strong> Enter <code>/compact</code> and press Enter.</li>
+                    <li><strong>The Magic:</strong> OpenClaw asks the LLM to generate a concise summary of key points, decisions, and context.</li>
+                    <li><strong>Memory Reset:</strong> The large message history is replaced with this single summary.</li>
+                    <li><strong>Result:</strong> You keep the “soul” of the session and regain 80–90% of the context window.</li>
+                </ul>
+                <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>/compact</code></pre>
+            </div>
+
+            <h2>Pro‑Tips for Managing Context</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Be Proactive</h3>
+                    <p>Don’t wait for errors. If the thread is getting long, run <strong>/compact</strong> before the model slows down.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3>Selective Pruning</h3>
+                    <p>Manually delete redundant code blocks or “thank you” messages. Every token counts in long sessions.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3>Switch Models</h3>
+                    <p>When possible, use a long‑context model (e.g., Claude 3.5 Sonnet, GPT‑4o) if your API credits allow.</p>
+                </div>
+            </div>
+
+            <h2>Troubleshooting: What if /compact Fails?</h2>
+            <p>If the context is so full the model can’t even process a summary request:</p>
+            <ul style="margin-left:1.5rem;">
+                <li><strong>Manual Deletion:</strong> Delete the last 5–10 long messages to free enough room for <strong>/compact</strong> to run.</li>
+                <li><strong>Fresh Start:</strong> Copy the most important requirements into a new chat thread and continue there.</li>
+            </ul>
+
+            <div class="cta-section" style="text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary-color); background: rgba(0, 243, 255, 0.05);">
+                <h2 style="margin-top: 0;">Back to Troubleshooting Overview</h2>
+                <a href="https://openclaw.bz/troubleshoot/" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">View All Fix Guides</a>
+            </div>
+        </article>
+    </main>
+
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+<html>

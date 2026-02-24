@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Guide to OpenClaw: Build Your Own Self-Hosted AI Agent</title>
+    <meta name="description" content="Why rent an agent when you can own one? Master OpenClaw (formerly MoltBot) with this ultimate guide based on Kian's FreeCodeCamp course. Learn installation, WhatsApp integration, and Docker sandboxing.">
+    <link rel="canonical" href="https://openclaw.bz/blog/ultimate-guide-self-hosted-agent">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="text-align:center; margin-bottom: 1.5rem;">
+            <h1 class="jump-text" style="font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem;">The Ultimate Guide to OpenClaw</h1>
+            <p class="hero-sub" style="color: var(--text-muted); font-size: 1.2rem;">Build Your Own Self-Hosted AI Agent</p>
+        </section>
+
+        <div class="feature-image-container" style="max-width: 1100px; margin: 0 auto 3rem;">
+            <img src="https://openclaw.bz/assets/img/from-OpenClaw_577.png" alt="OpenClaw Ultimate Guide Feature" class="feature-image" style="width:100%; height:auto; display:block; border: 1px solid var(--glass-border); box-shadow: 0 0 25px rgba(227, 38, 54, 0.15); border-radius: 4px;">
+        </div>
+
+        <article class="long-form-content" style="max-width: 900px; margin: 0 auto;">
+            
+            <div class="quote-box" style="margin-bottom: 3rem; border-left: 4px solid var(--primary-color);">
+                <h3 style="color: var(--primary-color); margin-top: 0;">Why Rent an Agent When You Can Own One?</h3>
+                <p>In the rapidly evolving world of Artificial Intelligence, most of us are used to chatting with a bot in a browser. But what if your AI lived on your machine, had access to your files, could text you on WhatsApp, and executed tasks while you slept?</p>
+                <p><strong>Enter OpenClaw.</strong></p>
+                <p>Formerly known as <em>ClaudeBot</em> or <em>MoltBot</em>, OpenClaw is a proactive autonomous agent runtime that allows you to host a personal assistant capable of executing real-world tasks. From managing your calendar to triaging emails and controlling smart home devices, OpenClaw connects the intelligence of LLMs (like Claude 3.5 Sonnet or Opus) directly to your digital life.</p>
+                <p>In this guide, we’ll walk you through everything you need to know to get started with OpenClaw, based on the latest FreeCodeCamp course by Kian.</p>
+            </div>
+
+            <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); margin-bottom: 3rem; box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);">
+                <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/n1sfrc-RjyM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <h2 style="color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Key Differences from Claude Code</h2>
+            <p>While the terminal interface might look similar to Anthropic’s "Claude Code," OpenClaw is distinct because:</p>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div class="card" style="border-top: 3px solid var(--primary-color);">
+                    <h4>1. Fully Self-Hosted</h4>
+                    <p>You own the config, the execution environment, and the data.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--success-color);">
+                    <h4>2. Native Integrations</h4>
+                    <p>It supports WhatsApp, Discord, and Telegram out of the box.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--warning-color);">
+                    <h4>3. High Configurability</h4>
+                    <p>You define the agent's personality, memory, and permissions via simple Markdown files.</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 4rem; color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Step 1: Installation and Setup</h2>
+            <div class="step-container" style="background: var(--glass-bg); padding: 2rem; border-radius: 4px; margin-top: 2rem; border: 1px solid var(--glass-border);">
+                <h3 style="color: var(--primary-color);">Prerequisites</h3>
+                <ul style="padding-left: 1.5rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem;"><strong>Node.js:</strong> Version 22 or higher (Version 25 is recommended).</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>CLI Experience:</strong> You should be comfortable running commands in a terminal.</li>
+                    <li><strong>LLM API Key:</strong> Access to Anthropic (Claude) or Google (Gemini) models.</li>
+                </ul>
+            </div>
+
+            <div class="step-container" style="background: var(--glass-bg); padding: 2rem; border-radius: 4px; margin-top: 1.5rem; border: 1px solid var(--glass-border);">
+                <h3 style="color: var(--primary-color);">Installation</h3>
+                <p>OpenClaw is installed via npm. Open your terminal and run:</p>
+                <pre style="background: rgba(0, 0, 0, 0.5); padding: 1rem; border-radius: 4px; overflow-x: auto; border: 1px solid var(--glass-border); margin: 1rem 0;"><code style="color: var(--success-color);">npm install -g openclaw</code></pre>
+                <p>Once installed, kick off the onboarding wizard:</p>
+                <pre style="background: rgba(0, 0, 0, 0.5); padding: 1rem; border-radius: 4px; overflow-x: auto; border: 1px solid var(--glass-border); margin: 1rem 0;"><code style="color: var(--success-color);">openclaw onboard --install-daemon</code></pre>
+                <p>The <code>--install-daemon</code> flag is crucial as it sets up OpenClaw as a background service (using launchd on macOS or systemd on Linux), ensuring your agent stays alive even when you close the terminal.</p>
+                <div class="quote-box security" style="margin-top: 1.5rem; border-left: 4px solid var(--warning-color);">
+                    <p><strong style="color: var(--warning-color);">⚠️ Security Warning:</strong> By default, OpenClaw runs with the permissions of your user account. If you install it locally on your Mac/PC, it has root access to your files. For maximum security, it is highly recommended to run OpenClaw on a Virtual Private Server (VPS) or use Docker Sandboxing (discussed later).</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 4rem; color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Step 2: Understanding the Workspace & Memory</h2>
+            <p>OpenClaw’s "brain" is nothing more than a folder of Markdown files, typically located in <code>~/.openclaw</code>. This makes it incredibly easy to backup (using Git) and modify.</p>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem;">
+                <div class="card" style="border-left: 3px solid var(--text-muted);">
+                    <strong>agent.md</strong>
+                    <p style="font-size: 0.9em; margin-top: 0.5rem;">The primary instruction file defining the agent's behavior.</p>
+                </div>
+                <div class="card" style="border-left: 3px solid var(--text-muted);">
+                    <strong>identity.md</strong>
+                    <p style="font-size: 0.9em; margin-top: 0.5rem;">Defines who the agent is (e.g., "Nova, a helpful coding assistant").</p>
+                </div>
+                <div class="card" style="border-left: 3px solid var(--text-muted);">
+                    <strong>heartbeat.md</strong>
+                    <p style="font-size: 0.9em; margin-top: 0.5rem;">A scheduler file. Tells the agent to "check emails every hour" etc.</p>
+                </div>
+                <div class="card" style="border-left: 3px solid var(--text-muted);">
+                    <strong>tools/</strong>
+                    <p style="font-size: 0.9em; margin-top: 0.5rem;">A scratchpad where the agent learns about the tools it can use.</p>
+                </div>
+                <div class="card" style="border-left: 3px solid var(--text-muted);">
+                    <strong>memory/</strong>
+                    <p style="font-size: 0.9em; margin-top: 0.5rem;">Persistent storage where the agent records context.</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 4rem; color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Step 3: Extending Capabilities with Skills</h2>
+            <p>"Skills" in OpenClaw are like plugins. They are Markdown files that teach the LLM how to use specific CLIs or APIs. You can install skills from the ClawHub (conceptually similar to pip or npm) or write your own.</p>
+            
+            <h3 style="color: var(--primary-color); margin-top: 2rem;">Popular Skills</h3>
+            <ul style="padding-left: 1.5rem; margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                <li style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px;"><strong>Obsidian:</strong> Read/write to your Obsidian vault.</li>
+                <li style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px;"><strong>Apple Notes:</strong> Manage notes via the memo CLI.</li>
+                <li style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px;"><strong>Himalaya:</strong> Read, write, and reply to emails via CLI.</li>
+                <li style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px;"><strong>Pinchboard:</strong> "Social media for agents" skill to interact with other AI agents.</li>
+            </ul>
+
+            <div class="step-container" style="background: var(--glass-bg); padding: 2rem; border-radius: 4px; margin-top: 2rem; border: 1px solid var(--glass-border);">
+                <h3 style="color: var(--success-color);">Creating a Custom Skill</h3>
+                <p>Creating a skill is as simple as asking OpenClaw to write a Python script. For example, you can ask your agent:</p>
+                <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-left: 3px solid var(--success-color); margin-top: 1rem; font-family: monospace; font-size: 0.9rem;">
+                    "Write a skill using Python that sends an email to me using SMTP."
+                </div>
+                <p style="margin-top: 1rem;">The agent will generate the script, create a <code>skill.md</code> definition, and immediately be able to use that new capability.</p>
+            </div>
+
+            <h2 style="margin-top: 4rem; color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Step 4: Connecting to the World</h2>
+            <p>One of OpenClaw's coolest features is talking to your agent via standard messaging apps.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <!-- WhatsApp -->
+                <div class="card" style="border-top: 3px solid #25D366;"> <!-- WhatsApp Green -->
+                    <h3>WhatsApp Integration</h3>
+                    <ol style="padding-left: 1.5rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.5rem;">Run <code>openclaw channels login</code>.</li>
+                        <li style="margin-bottom: 0.5rem;">Scan the QR code with your phone (Linked Device).</li>
+                        <li>Your agent is now connected! Text it "Check my pull requests" from anywhere.</li>
+                    </ol>
+                </div>
+
+                <!-- Discord -->
+                <div class="card" style="border-top: 3px solid #5865F2;"> <!-- Discord Blue -->
+                    <h3>Discord Integration</h3>
+                    <ol style="padding-left: 1.5rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.5rem;">Create a Bot in the Developer Portal.</li>
+                        <li style="margin-bottom: 0.5rem;">Enable "Message Content Intent".</li>
+                        <li style="margin-bottom: 0.5rem;">Provide OpenClaw with the Bot Token and Channel ID.</li>
+                        <li>Your agent will join the server and respond to mentions.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 4rem; color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Step 5: Advanced Security & Sandboxing</h2>
+            <p>Giving an AI root access to your computer is risky. Prompt Injection attacks could theoretically trick your agent into deleting files. To mitigate this, OpenClaw offers robust Docker Sandboxing.</p>
+
+            <div class="step-container" style="background: var(--glass-bg); padding: 2rem; border-radius: 4px; margin-top: 2rem; border: 1px solid var(--warning-color);">
+                <h3 style="color: var(--warning-color);">How to Sandbox Your Agent</h3>
+                <p>You can isolate specific agents (e.g., a "Work" agent vs. a "Personal" agent) in Docker containers.</p>
+                <ol style="padding-left: 1.5rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem;">Ensure Docker Desktop is running.</li>
+                    <li style="margin-bottom: 0.5rem;">Run the sandbox setup script (provided in the OpenClaw repo).</li>
+                    <li style="margin-bottom: 0.5rem;">Ask OpenClaw: <strong style="color: var(--success-color);">"Can you make the work agent sandboxed on the agent scope?"</strong></li>
+                </ol>
+                <p style="margin-top: 1rem;">Once sandboxed, if you ask the agent "Read files on my desktop," it will refuse, stating it only has access to its containerized environment. This is perfect for testing untrusted code or running high-risk agents.</p>
+            </div>
+
+        </article>
+    </main>
+
+    <footer id="global-footer">
+        <!-- Footer content will be loaded dynamically -->
+    </footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>

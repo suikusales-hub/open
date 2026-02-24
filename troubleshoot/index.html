@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Troubleshooting — Fix Setup, Auth, Channels, and Gateway Issues Fast</title>
+    <meta name="description" content="Fast path from 'not working' to 'reliable'—gateway status, auth tokens, pairing, model connectivity, and runtime basics for OpenClaw.">
+    <link rel="canonical" href="https://openclaw.bz/troubleshoot/">
+    <link rel="icon" type="image/svg+xml" href="https://openclaw.bz/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://openclaw.bz/assets/css/style.css">
+</head>
+<body>
+    <header id="global-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="https://openclaw.bz/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <img src="https://openclaw.bz/assets/img/openclaw-logo.com.png" alt="OpenClaw Logo">
+                    <span class="site-title">OpenClaw</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://openclaw.bz/setup/">Setup</a></li>
+                    <li><a href="https://openclaw.bz/skills/">Skills</a></li>
+                    <li><a href="https://openclaw.bz/models/">Models</a></li>
+                    <li><a href="https://openclaw.bz/security/">Security</a></li>
+                    <li><a href="https://openclaw.bz/troubleshoot/">Support</a></li>
+                    <li><a href="https://openclaw.bz/monetization/">Biz</a></li>
+                    <li><a href="https://openclaw.bz/blog/">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section">
+            <h1 class="jump-text">OpenClaw Troubleshooting — Fix Setup, Auth, Channels, and Gateway Issues Fast</h1>
+            <p class="hero-sub">Exact checks to go from “it’s not working” to “it’s reliable.”</p>
+            <p style="max-width: 900px; margin: 0 auto 2rem; color: #cccccc;">I love building powerful software, but I hate fragile software. OpenClaw is designed to be hackable and composable, and that also means there are more moving parts than a single “chat app.” This page is your fastest path from failure to reliability.</p>
+        </section>
+
+        <article class="long-form-content">
+            <h2>Before you debug: understand the 4 parts that usually fail</h2>
+            <div class="card-grid" style="margin: 1.5rem 0;">
+                <div class="card">
+                    <h3>Gateway</h3>
+                    <p>The running service that hosts the Control UI endpoint and executes work.</p>
+                </div>
+                <div class="card">
+                    <h3>Auth</h3>
+                    <p>OAuth/API keys and gateway token that allow the agent to respond and the UI to connect.</p>
+                </div>
+                <div class="card">
+                    <h3>Channels</h3>
+                    <p>WhatsApp/Telegram/Discord/etc integrations and their runtime requirements.</p>
+                </div>
+                <div class="card">
+                    <h3>Policies & Pairing</h3>
+                    <p>DM safety and sandboxing defaults that prevent unknown users from triggering actions.</p>
+                </div>
+            </div>
+            <p>If you identify which layer is failing, you can usually fix the issue in under 10 minutes.</p>
+
+            <h2>Quick triage (5 minutes)</h2>
+            <p>Run these commands first and keep the output—this is the fastest way to locate the failure:</p>
+            <pre style="background:#111; padding:1rem; border-radius:4px; overflow-x:auto;"><code>openclaw status
+openclaw health
+openclaw status --all
+openclaw gateway status</code></pre>
+            <p>If you installed the background service during onboarding, the gateway should already be running; otherwise start it manually in the foreground and enable verbose logs while you troubleshoot.</p>
+
+            <h2>Problem: “I can’t open the dashboard” (or it’s blank)</h2>
+            <p>The fastest chat surface is the Control UI in your browser, served locally by the gateway.</p>
+            <p>Try opening <code>http://127.0.0.1:18789/</code> on the gateway host (the machine where OpenClaw is running).</p>
+            <p>If you’re not on that machine, you won’t be able to reach loopback—use remote access patterns (SSH tunnel/VPN) instead of exposing the gateway publicly.</p>
+            <p>If the page loads but asks for a token (or refuses to connect), that’s usually gateway auth doing its job: the onboarding wizard generates a gateway token by default and stores it in <code>gateway.auth.token</code>. In the Control UI, paste the token into settings as <code>connect.params.auth.token</code> so the UI can authenticate to the gateway.</p>
+
+            <h2>Problem: “It says no auth configured” (agent won’t respond)</h2>
+            <p>OpenClaw can run without a model, but it can’t respond intelligently without model authentication configured.</p>
+            <p>If <code>openclaw health</code> reports “no auth configured,” go back to onboarding and set OAuth or an API key (the CLI onboarding wizard <code>openclaw onboard</code> is the main path).</p>
+            <p>OpenClaw stores auth profiles under <code>~/.openclaw/agents/&lt;agentId&gt;/agent/auth-profiles.json</code>, and legacy OAuth credentials may exist at <code>~/.openclaw/credentials/oauth.json</code>—this matters when you move a gateway to a new host.</p>
+
+            <h2>Problem: “WhatsApp/Telegram doesn’t work” (runtime + pairing)</h2>
+            <p>For WhatsApp, you must link the device via QR login; use the CLI flow <code>openclaw channels login</code> to initiate it.</p>
+            <p>For Telegram/Discord and other providers, missing or incorrect bot tokens are common—re-run the wizard or re-check your provider config.</p>
+            <p>The docs explicitly warn that Bun has known issues with WhatsApp + Telegram; run the gateway with Node for those channels.</p>
+            <p>If you DM the bot and it doesn’t respond, it may be working correctly: OpenClaw’s default DM safety posture uses pairing approvals, where unknown DMs are not processed until approved.</p>
+            <p>List and approve pairings using: <code>openclaw pairing list whatsapp</code> and <code>openclaw pairing approve whatsapp &lt;code&gt;</code> (adjust the channel as needed). This is a feature, not a bug—especially if your gateway has access to files and shell commands.</p>
+
+            <h2>Problem: “Token mismatch / unauthorized / 401”</h2>
+            <p>A token mismatch usually means one of three things: the gateway token changed, the UI is pointing to a different gateway, or you copied a config to a new machine without moving credentials.</p>
+            <p>Confirm the gateway you’re connecting to (host + port), then confirm the token in <code>gateway.auth.token</code>, then re-enter it in the Control UI (<code>connect.params.auth.token</code>).</p>
+            <p>If you’re running multiple instances (local + VPS, or multiple gateways), label them clearly so you don’t debug the wrong box.</p>
+
+            <h2>Problem: “It works in the UI, but behaves weird in group chats”</h2>
+            <p>OpenClaw has sandboxing defaults so that group/channel sessions can be isolated from your “main” agent context.</p>
+            <p>Agents defaults like <code>agents.defaults.sandbox.mode: "non-main"</code> use <code>session.mainKey</code> (default <code>"main"</code>) so group/channel sessions are sandboxed.</p>
+            <p>If you want your main agent to always run on the host, set a per-agent override in routing config (for your main agent, set <code>sandbox.mode: "off"</code>).</p>
+
+            <h2>Problem: “Search/web tools don’t work”</h2>
+            <p>If web search fails, it’s often missing a search provider API key.</p>
+            <p>Use <code>openclaw configure --section web</code> to store <code>tools.web.search.apiKey</code> (Brave Search recommended).</p>
+            <p>Once configured, rerun <code>openclaw health</code> to confirm the tool is available and your workflow can fetch sources.</p>
+
+            <h2>Problem: “I installed on Windows and things keep breaking”</h2>
+            <p>OpenClaw’s docs strongly recommend WSL2 (Ubuntu recommended). Native Windows has poorer tool compatibility and is untested for some providers.</p>
+            <ul style="margin-left:1.5rem;">
+                <li>Install WSL2 and run the gateway within Ubuntu for best results.</li>
+                <li>Use Node for WhatsApp/Telegram channels; avoid Bun for those providers.</li>
+                <li>Prefer POSIX paths and shell semantics inside WSL to avoid toolchain issues.</li>
+                <li>Verify network binding: access the dashboard via <code>http://127.0.0.1:18789/</code> within WSL, or configure proper port forwarding.</li>
+            </ul>
+
+            <h2 style="margin-top: 2rem;">Deep Dives &amp; Fix Guides</h2>
+            <div class="card-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/troubleshoot/wsl2-error-0x80370102" style="color: var(--primary-color); text-decoration: none;">WSL2 Error 0x80370102 — Quick Fix Guide</a></h3>
+                    <p>Verify CPU virtualization, enable BIOS settings, toggle Windows features, repair boot config, configure nested virtualization, or use WSL1 fallback.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/troubleshoot/connection-refused-channel3" style="color: var(--primary-color); text-decoration: none;">Connection Refused (Channel 3) — Ultimate Guide</a></h3>
+                    <p>Diagnose gateway health, binding/ports, auth, runtime compatibility, and firewall. Includes OS‑specific notes and logging/telemetry steps.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(0, 243, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/troubleshoot/context-limit-exceeded" style="color: var(--primary-color); text-decoration: none;">Context Limit Exceeded — Use /compact</a></h3>
+                    <p>Summarize long conversations to reclaim tokens without losing context. Pro‑tips for pruning and when to switch to long‑context models.</p>
+                </div>
+                <div class="card" style="border:1px solid var(--border-color, #1a1a1a); padding:1rem; background: rgba(255, 0, 255, 0.06);">
+                    <h3 style="margin-top:0;"><a href="https://openclaw.bz/troubleshoot/systemctl-unavailable" style="color: var(--primary-color); text-decoration: none;">Systemctl Unavailable — Docker &amp; WSL</a></h3>
+                    <p>In Docker use Compose, in WSL2 enable native systemd, and in LXC/Proxmox use CLI flags or systemctl replacements. Includes a video tutorial.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer id="global-footer"></footer>
+    <script src="https://openclaw.bz/assets/js/main.js"></script>
+</body>
+</html>
